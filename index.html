@@ -100,6 +100,11 @@
                 <span class="text-xs text-slate-400">Audio & Visual</span>
             </button>
 
+            <button id="btn-open-custom" class="menu-btn w-full py-3.5 px-6 rounded-xl font-bold text-base text-sky-300 uppercase tracking-wider flex items-center justify-between cursor-pointer">
+                <span>👕 CUSTOMIZE CHARACTER</span>
+                <span class="text-xs text-slate-400">Outfit & Gaya</span>
+            </button>
+
             <button id="btn-open-controls" class="menu-btn w-full py-3.5 px-6 rounded-xl font-bold text-base text-white uppercase tracking-wider flex items-center justify-between cursor-pointer">
                 <span>🎮 CONTROLS & GUIDE</span>
                 <span class="text-xs text-slate-400">Panduan</span>
@@ -179,6 +184,75 @@
         </div>
     </div>
 
+    <!-- Modal Kustomisasi Karakter -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+        <div class="max-w-md w-full hud-panel rounded-3xl p-6 md:p-7 border border-sky-500/30 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                <h2 class="text-2xl font-extrabold text-white gta-font tracking-wide">👕 KUSTOMISASI KARAKTER</h2>
+                <button id="btn-close-custom" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-4 text-xs">
+                <!-- Warna Baju / Jaket -->
+                <div class="bg-slate-900/75 p-3.5 rounded-2xl border border-slate-700/60 space-y-2">
+                    <div class="font-bold text-white text-sm">🧥 Warna Jaket / Baju</div>
+                    <div class="flex flex-wrap gap-2" id="outfit-shirt-colors">
+                        <button data-color="#2563eb" class="w-8 h-8 rounded-full bg-blue-600 ring-2 ring-white cursor-pointer"></button>
+                        <button data-color="#dc2626" class="w-8 h-8 rounded-full bg-red-600 cursor-pointer"></button>
+                        <button data-color="#16a34a" class="w-8 h-8 rounded-full bg-green-600 cursor-pointer"></button>
+                        <button data-color="#f59e0b" class="w-8 h-8 rounded-full bg-amber-500 cursor-pointer"></button>
+                        <button data-color="#9333ea" class="w-8 h-8 rounded-full bg-purple-600 cursor-pointer"></button>
+                        <button data-color="#18181b" class="w-8 h-8 rounded-full bg-zinc-900 border border-slate-600 cursor-pointer"></button>
+                        <button data-color="#f8fafc" class="w-8 h-8 rounded-full bg-slate-50 cursor-pointer"></button>
+                    </div>
+                </div>
+
+                <!-- Warna Celana -->
+                <div class="bg-slate-900/75 p-3.5 rounded-2xl border border-slate-700/60 space-y-2">
+                    <div class="font-bold text-white text-sm">👖 Warna Celana</div>
+                    <div class="flex flex-wrap gap-2" id="outfit-pants-colors">
+                        <button data-color="#1e293b" class="w-8 h-8 rounded-full bg-slate-800 ring-2 ring-white cursor-pointer"></button>
+                        <button data-color="#1d4ed8" class="w-8 h-8 rounded-full bg-blue-700 cursor-pointer"></button>
+                        <button data-color="#78350f" class="w-8 h-8 rounded-full bg-amber-900 cursor-pointer"></button>
+                        <button data-color="#3f3f46" class="w-8 h-8 rounded-full bg-zinc-700 cursor-pointer"></button>
+                        <button data-color="#e2e8f0" class="w-8 h-8 rounded-full bg-slate-200 cursor-pointer"></button>
+                    </div>
+                </div>
+
+                <!-- Warna Kulit -->
+                <div class="bg-slate-900/75 p-3.5 rounded-2xl border border-slate-700/60 space-y-2">
+                    <div class="font-bold text-white text-sm">🧑 Warna Kulit</div>
+                    <div class="flex flex-wrap gap-2" id="outfit-skin-colors">
+                        <button data-color="#fdba74" class="w-8 h-8 rounded-full bg-orange-300 ring-2 ring-white cursor-pointer"></button>
+                        <button data-color="#fed7aa" class="w-8 h-8 rounded-full bg-orange-200 cursor-pointer"></button>
+                        <button data-color="#d97706" class="w-8 h-8 rounded-full bg-amber-600 cursor-pointer"></button>
+                        <button data-color="#92400e" class="w-8 h-8 rounded-full bg-amber-800 cursor-pointer"></button>
+                        <button data-color="#451a03" class="w-8 h-8 rounded-full bg-amber-950 cursor-pointer"></button>
+                    </div>
+                </div>
+
+                <!-- Topi & Aksesori -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="toggle-hat" class="py-2.5 px-3 rounded-xl font-bold bg-slate-800 text-white border border-slate-600 hover:bg-slate-700 cursor-pointer">
+                        🧢 Topi: OFF
+                    </button>
+                    <button id="toggle-glasses" class="py-2.5 px-3 rounded-xl font-bold bg-amber-500 text-slate-950 cursor-pointer">
+                        🕶️ Kacamata: ON
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button id="btn-random-outfit" class="w-1/2 py-3 rounded-2xl font-bold text-xs text-white bg-slate-800 hover:bg-slate-700 border border-slate-600 uppercase cursor-pointer">
+                    🎲 Acak Gaya
+                </button>
+                <button id="btn-save-custom" class="w-1/2 py-3 rounded-2xl font-extrabold text-xs text-slate-950 uppercase btn-action cursor-pointer">
+                    Terapkan
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Controls & Guide -->
     <div id="controls-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
         <div class="max-w-lg w-full hud-panel rounded-3xl p-6 md:p-8 border border-amber-500/30 space-y-5">
@@ -193,18 +267,19 @@
                     <ul class="space-y-1.5 text-slate-300">
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">W A S D</kbd> : Jalan / Setir Mobil</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">F</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Enter</kbd> : Naik / Turun Mobil</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">E</kbd> : Interaksi / Sapa NPC</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Spasi</kbd> : Lompat / Rem Tangan</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">C</kbd> : Ganti Sudut Kamera</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">ESC</kbd> : Jeda / Pause Menu</li>
                     </ul>
                 </div>
                 <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700/60">
-                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🎯 Tips Bermain</span>
+                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🎯 Misi & Interaksi</span>
                     <ul class="space-y-1.5 text-slate-300">
-                        <li>• Kumpulkan tumpukan uang hijau <strong>($)</strong> di jalanan.</li>
-                        <li>• Mencuri mobil polisi memberi <strong>2 Bintang Wanted</strong>.</li>
-                        <li>• Masuk ke <strong>Lingkaran Hijau</strong> di taman pusat untuk memperbaiki mobil.</li>
-                        <li>• Gunakan D-Pad & tombol layar sentuh jika bermain di HP.</li>
+                        <li>• Selesaikan <strong>Quest Bertahap</strong> (suar kuning/ungu) untuk hadiah uang besar.</li>
+                        <li>• Dekati warga kota (NPC) dan tekan <strong>[E]</strong> untuk mengobrol & dapat bantuan.</li>
+                        <li>• Ubah tampilan karaktermu kapan saja lewat menu <strong>Style</strong>.</li>
+                        <li>• Masuk ke <strong>Lingkaran Hijau</strong> untuk memperbaiki kondisi mobil.</li>
                     </ul>
                 </div>
             </div>
@@ -225,6 +300,9 @@
                 <button id="btn-resume" class="w-full py-3.5 rounded-2xl font-extrabold text-sm text-slate-950 uppercase btn-action cursor-pointer">
                     ▶ Lanjutkan Permainan
                 </button>
+                <button id="btn-pause-custom" class="w-full py-3 rounded-2xl font-bold text-sm text-sky-300 bg-slate-800 hover:bg-slate-700 border border-slate-600 uppercase cursor-pointer">
+                    👕 Customize Character
+                </button>
                 <button id="btn-pause-settings" class="w-full py-3 rounded-2xl font-bold text-sm text-white bg-slate-800 hover:bg-slate-700 border border-slate-600 uppercase cursor-pointer">
                     ⚙️ Settings
                 </button>
@@ -240,14 +318,38 @@
         
         <!-- Bagian Atas: Status Pemain & Radar -->
         <div class="flex justify-between items-start gap-4">
-            <!-- Minimap / Radar -->
-            <div class="relative pointer-events-auto">
-                <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-slate-800 shadow-2xl bg-slate-900 relative">
-                    <canvas id="minimap" width="160" height="160" class="w-full h-full"></canvas>
-                    <div class="absolute inset-0 rounded-full ring-2 ring-inset ring-white/20 pointer-events-none"></div>
+            <!-- Minimap / Radar & Panel Quest Bertahap -->
+            <div class="flex flex-col sm:flex-row items-start gap-3">
+                <div class="relative pointer-events-auto">
+                    <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-slate-800 shadow-2xl bg-slate-900 relative">
+                        <canvas id="minimap" width="160" height="160" class="w-full h-full"></canvas>
+                        <div class="absolute inset-0 rounded-full ring-2 ring-inset ring-white/20 pointer-events-none"></div>
+                    </div>
+                    <div id="zone-label" class="mt-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-200 bg-slate-900/80 px-2.5 py-1 rounded-full border border-slate-700">
+                        Downtown Central
+                    </div>
                 </div>
-                <div id="zone-label" class="mt-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-200 bg-slate-900/80 px-2.5 py-1 rounded-full border border-slate-700">
-                    Downtown Central
+
+                <!-- Panel Quest Random Bertahap -->
+                <div id="quest-panel" class="hud-panel p-3.5 rounded-2xl max-w-[230px] md:max-w-xs border-l-4 border-l-amber-400 pointer-events-auto">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span id="quest-stage-badge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            MISI #1
+                        </span>
+                        <span id="quest-reward-badge" class="text-[11px] font-extrabold text-emerald-400">
+                            +$400
+                        </span>
+                    </div>
+                    <div id="quest-title" class="text-xs md:text-sm font-extrabold text-white leading-snug">
+                        Pengiriman Paket Ekspres
+                    </div>
+                    <div id="quest-desc" class="text-[11px] text-slate-300 mt-0.5 leading-tight">
+                        Pergi ke titik suar kuning di kota.
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] font-bold">
+                        <span id="quest-progress" class="text-sky-300">Jarak: 120m</span>
+                        <span id="quest-timer" class="hidden text-rose-400">⏱️ 45s</span>
+                    </div>
                 </div>
             </div>
 
@@ -287,21 +389,22 @@
                             <span id="car-hp-text">100%</span>
                         </div>
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                            <div id="car-hp-bar" class="h-full bg-amber-400 transition-all duration-150" style="width: 100%"></div>
-                        </div>
-                    </div>
+        <!-- Notifikasi Tengah Layar & Dialog Interaksi NPC -->
+        <div class="flex flex-col items-center justify-center gap-2 pointer-events-none">
+            <!-- Box Dialog Interaksi NPC -->
+            <div id="npc-dialog-box" class="hidden max-w-md w-full mx-4 hud-panel p-4 rounded-2xl border border-sky-400/50 shadow-2xl pointer-events-auto transition-all">
+                <div class="flex items-center justify-between mb-1">
+                    <span id="npc-dialog-name" class="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                        👤 Warga Kota
+                    </span>
+                    <button id="btn-close-dialog" class="text-xs text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-800 cursor-pointer">✕</button>
                 </div>
-
-                <!-- Speedometer & Nitro saat naik mobil -->
-                <div id="speedo-box" class="hidden hud-panel px-4 py-2 rounded-2xl text-right">
-                    <span id="speed-val" class="text-2xl font-black text-sky-400 gta-font">0</span>
-                    <span class="text-xs font-bold text-slate-300 uppercase ml-1">KM/H</span>
-                </div>
+                <p id="npc-dialog-text" class="text-xs md:text-sm text-white leading-relaxed">
+                    "Halo! Hati-hati saat menyetir di pusat kota."
+                </p>
+                <div id="npc-dialog-bonus" class="mt-2 text-[11px] font-bold text-emerald-400"></div>
             </div>
-        </div>
 
-        <!-- Notifikasi Tengah Layar -->
-        <div class="flex flex-col items-center justify-center pointer-events-none">
             <div id="toast-msg" class="opacity-0 transition-opacity duration-300 bg-slate-950/85 text-amber-300 font-bold text-sm md:text-base px-5 py-2.5 rounded-full border border-amber-500/40 shadow-xl">
                 Tekan [F] untuk masuk ke mobil
             </div>
@@ -328,7 +431,9 @@
                 <span>•</span>
                 <span><strong class="text-amber-400">F</strong> Mobil</span>
                 <span>•</span>
-                <span><strong class="text-sky-400">Spasi</strong> Lompat/Rem</span>
+                <span><strong class="text-sky-400">E</strong> Sapa NPC</span>
+                <span>•</span>
+                <span><strong class="text-emerald-400">Spasi</strong> Lompat/Rem</span>
                 <span>•</span>
                 <span><strong class="text-rose-400">ESC</strong> Menu</span>
             </div>
@@ -336,6 +441,9 @@
             <!-- Tombol Aksi Kanan -->
             <div class="pointer-events-auto flex flex-col items-end gap-2.5">
                 <div class="flex gap-2">
+                    <button id="btn-hud-custom" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-sky-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        👕 Style
+                    </button>
                     <button id="btn-hud-music" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-emerald-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         🎵 ON
                     </button>
@@ -346,7 +454,11 @@
                         ⏸️ Menu
                     </button>
                 </div>
-                <div class="flex gap-3">
+                <div class="flex gap-2.5">
+                    <button id="btn-interact-npc" class="touch-control w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-sky-300 font-bold text-xs cursor-pointer">
+                        <span class="text-lg">💬</span>
+                        <span>SAPA [E]</span>
+                    </button>
                     <button id="btn-brake" class="touch-control w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-white font-bold text-xs cursor-pointer">
                         <span class="text-lg">🛑</span>
                         <span>REM/LOMPAT</span>
@@ -359,72 +471,138 @@
             </div>
         </div>
     </div>
-
-    <!-- Layar Wasted / Busted -->
-    <div id="wasted-screen" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center bg-rose-950/75 backdrop-blur-sm">
-        <h2 id="wasted-title" class="text-6xl md:text-8xl font-black italic text-rose-500 gta-font tracking-wider mb-3">
-            WASTED
-        </h2>
-        <p class="text-white text-sm md:text-base mb-6">Biaya rumah sakit & denda: -$250</p>
-        <button id="btn-respawn" class="px-8 py-3.5 rounded-2xl font-extrabold text-slate-950 uppercase btn-action cursor-pointer">
-            Lanjutkan Permainan
-        </button>
-    </div>
-
-    <!-- Container Canvas 3D -->
-    <div id="game-container"></div>
-
-    <script>
-        // ==========================================
-        // AUDIO & MUSIK ENGINE (TONE.JS)
-        // ==========================================
-        const audioSettings = {
-            bgmEnabled: true,
-            sfxEnabled: true,
-            isMusicPlaying: false,
-            initialized: false
+        // State Pemain & Kustomisasi
+        let playerGroup, leftLeg, rightLeg, leftArm, rightArm;
+        let playerTorsoMat, playerPantsMat, playerSkinMat, playerHatMesh, playerGlassesMesh;
+        const playerOutfit = {
+            shirt: '#2563eb',
+            pants: '#1e293b',
+            skin: '#fdba74',
+            hat: false,
+            glasses: true
         };
 
-        let bgmLoop, bassSynth, leadSynth, drumMembrane, sfxSynth;
+        const playerState = {
+            hp: 100,
+            money: 500,
+            wanted: 0,
+            wantedTimer: 0,
+            inVehicle: false,
+            currentVehicle: null,
+            velY: 0,
+            isGrounded: true,
+            walkCycle: 0
+        };
 
-        async function initAudioEngine() {
-            if (audioSettings.initialized) return;
-            await Tone.start();
+        // State Sistem Quest Random Bertahap
+        let questBeaconMesh = null;
+        let questRingMesh = null;
+        const questSystem = {
+            stage: 1,
+            active: null,
+            collectedCount: 0,
+            targetCount: 0,
+            timeLeft: 0
+        };
 
-            // Bassline Synth gaya West Coast / GTA
-            bassSynth = new Tone.MonoSynth({
-                oscillator: { type: 'sawtooth' },
-                envelope: { attack: 0.02, decay: 0.25, sustain: 0.3, release: 0.4 },
-                filterEnvelope: { attack: 0.01, decay: 0.2, sustain: 0.2, baseFrequency: 90, octaves: 2.5 }
-            }).toDestination();
-            bassSynth.volume.value = -12;
+        // Kontrol Input
+        const keys = { forward: false, backward: false, left: false, right: false, brake: false };
+// ... existing code ... -->
+            setupLights();
+            buildCity();
+            createPlayer();
+            spawnVehicles();
+            spawnPedestrians(34);
+            spawnMoneyPickups(24);
+            initQuestSystem();
+            setupInputs();
 
-            // Lead Melody Synth
-            leadSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'triangle' },
-                envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 0.8 }
-            }).toDestination();
-            leadSynth.volume.value = -16;
+            window.addEventListener('resize', onWindowResize);
+        }
+// ... existing code ... -->
+        // ==========================================
+        // KARAKTER PEMAIN 3D & KUSTOMISASI
+        // ==========================================
+        function createPlayer() {
+            playerGroup = new THREE.Group();
 
-            // Kick / Beat
-            drumMembrane = new Tone.MembraneSynth().toDestination();
-            drumMembrane.volume.value = -10;
+            playerSkinMat = new THREE.MeshStandardMaterial({ color: playerOutfit.skin });
+            playerTorsoMat = new THREE.MeshStandardMaterial({ color: playerOutfit.shirt });
+            playerPantsMat = new THREE.MeshStandardMaterial({ color: playerOutfit.pants });
 
-            // Efek Suara (SFX)
-            sfxSynth = new Tone.PolySynth(Tone.Synth).toDestination();
-            sfxSynth.volume.value = -8;
+            // Badan
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.4), playerTorsoMat);
+            torso.position.y = 1.25;
+            torso.castShadow = true;
+            playerGroup.add(torso);
 
-            const bassNotes = ['C2', 'C2', 'Eb2', 'G2', 'Bb1', 'Bb1', 'G1', 'Bb1'];
-            const leadNotes = ['G4', null, 'Bb4', 'C5', null, 'Eb5', 'D5', 'Bb4'];
-            let step = 0;
+            // Kepala
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), playerSkinMat);
+            head.position.y = 1.98;
+            head.castShadow = true;
+            playerGroup.add(head);
 
-            bgmLoop = new Tone.Loop((time) => {
-                if (!audioSettings.bgmEnabled) return;
+            // Topi (Opsional)
+            playerHatMesh = new THREE.Group();
+            const capCrown = new THREE.Mesh(
+                new THREE.BoxGeometry(0.48, 0.18, 0.48),
+                new THREE.MeshStandardMaterial({ color: 0xf59e0b })
+            );
+            capCrown.position.set(0, 2.24, 0);
+            const capVisor = new THREE.Mesh(
+                new THREE.BoxGeometry(0.46, 0.06, 0.28),
+                new THREE.MeshStandardMaterial({ color: 0x18181b })
+            );
+            capVisor.position.set(0, 2.18, 0.28);
+            playerHatMesh.add(capCrown, capVisor);
+            playerHatMesh.visible = playerOutfit.hat;
+            playerGroup.add(playerHatMesh);
 
-                // Kick pada ketukan genap
-                if (step % 2 === 0) {
-                    drumMembrane.triggerAttackRelease('C1', '8n', time);
-                }
+            // Kacamata Hitam Keren
+            playerGlassesMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.47, 0.12, 0.1),
+                new THREE.MeshStandardMaterial({ color: 0x09090b })
+            );
+            playerGlassesMesh.position.set(0, 2.02, 0.21);
+            playerGlassesMesh.visible = playerOutfit.glasses;
+            playerGroup.add(playerGlassesMesh);
+
+            // Kaki Kiri & Kanan
+            const legGeo = new THREE.BoxGeometry(0.28, 0.8, 0.32);
+            leftLeg = new THREE.Mesh(legGeo, playerPantsMat);
+            leftLeg.position.set(-0.18, 0.4, 0);
+            leftLeg.castShadow = true;
+            playerGroup.add(leftLeg);
+
+            rightLeg = new THREE.Mesh(legGeo, playerPantsMat);
+            rightLeg.position.set(0.18, 0.4, 0);
+            rightLeg.castShadow = true;
+            playerGroup.add(rightLeg);
+
+            // Tangan Kiri & Kanan
+            const armGeo = new THREE.BoxGeometry(0.22, 0.75, 0.25);
+            leftArm = new THREE.Mesh(armGeo, playerSkinMat);
+            leftArm.position.set(-0.5, 1.25, 0);
+            leftArm.castShadow = true;
+            playerGroup.add(leftArm);
+
+            rightArm = new THREE.Mesh(armGeo, playerSkinMat);
+            rightArm.position.set(0.5, 1.25, 0);
+            rightArm.castShadow = true;
+            playerGroup.add(rightArm);
+
+            playerGroup.position.set(0, 0, 5);
+            scene.add(playerGroup);
+        }
+
+        function applyPlayerOutfit() {
+            if (!playerTorsoMat) return;
+            playerTorsoMat.color.set(playerOutfit.shirt);
+            playerPantsMat.color.set(playerOutfit.pants);
+            playerSkinMat.color.set(playerOutfit.skin);
+            if (playerHatMesh) playerHatMesh.visible = playerOutfit.hat;
+            if (playerGlassesMesh) playerGlassesMesh.visible = playerOutfit.glasses;
+        }
 
                 // Bassline
                 const bNote = bassNotes[step % bassNotes.length];
@@ -995,23 +1173,75 @@
         }
 
         function spawnPedestrians(count) {
-            const colors = [0xec4899, 0x8b5cf6, 0x14b8a6, 0xf97316, 0xeab308];
+            const shirtColors = [0xec4899, 0x8b5cf6, 0x14b8a6, 0xf97316, 0xeab308, 0x3b82f6, 0xef4444, 0x10b981, 0xf8fafc, 0x1e293b];
+            const pantsColors = [0x1e293b, 0x334155, 0x1d4ed8, 0x78350f, 0x0f172a];
+            const skinColors = [0xfed7aa, 0xfdba74, 0xd97706, 0x92400e, 0x5c2d16];
+            const npcRoles = [
+                { role: 'Pengusaha Kota', greeting: 'Waktu adalah uang! Ini sedikit tips buatmu.', rewardType: 'cash', amount: 120 },
+                { role: 'Mekanik Jalanan', greeting: 'Mobilmu terlihat butuh sentuhan? Aku bantu perbaiki!', rewardType: 'repair', amount: 100 },
+                { role: 'Paramedis Keliling', greeting: 'Kamu tampak kelelahan. Ini kotak P3K darurat!', rewardType: 'heal', amount: 40 },
+                { role: 'Turis Metropolitan', greeting: 'Kota ini megah sekali! Semoga harimu menyenangkan.', rewardType: 'tip', amount: 50 },
+                { role: 'Informan Jalanan', greeting: 'Tips rahasia: Selesaikan misi suar cahaya untuk dapat bayaran besar!', rewardType: 'cash', amount: 85 },
+                { role: 'Warga Lokal', greeting: 'Halo kawan! Hati-hati jangan sampai dikejar polisi ya.', rewardType: 'heal', amount: 25 }
+            ];
+            const firstNames = ['Raka', 'Sinta', 'Bima', 'Nadia', 'Dimas', 'Clara', 'Farhan', 'Maya', 'Kevin', 'Ayu', 'Leo', 'Tari'];
+
             for (let i = 0; i < count; i++) {
                 const ped = new THREE.Group();
-                const shirt = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.65, 0.9, 0.35),
-                    new THREE.MeshStandardMaterial({ color: colors[i % colors.length] })
-                );
-                shirt.position.y = 1.1;
+                const scaleH = 0.92 + Math.random() * 0.16;
+                const scaleW = 0.9 + Math.random() * 0.22;
+
+                const skinMat = new THREE.MeshStandardMaterial({ color: skinColors[Math.floor(Math.random() * skinColors.length)] });
+                const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColors[Math.floor(Math.random() * shirtColors.length)] });
+                const pantsMat = new THREE.MeshStandardMaterial({ color: pantsColors[Math.floor(Math.random() * pantsColors.length)] });
+
+                // Badan
+                const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.65 * scaleW, 0.85 * scaleH, 0.35 * scaleW), shirtMat);
+                shirt.position.y = 1.15 * scaleH;
                 shirt.castShadow = true;
                 ped.add(shirt);
 
-                const head = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.4, 0.4, 0.4),
-                    new THREE.MeshStandardMaterial({ color: 0xfed7aa })
-                );
-                head.position.y = 1.8;
+                // Kaki
+                const legGeo = new THREE.BoxGeometry(0.25 * scaleW, 0.72 * scaleH, 0.28 * scaleW);
+                const lLeg = new THREE.Mesh(legGeo, pantsMat);
+                lLeg.position.set(-0.16 * scaleW, 0.36 * scaleH, 0);
+                const rLeg = new THREE.Mesh(legGeo, pantsMat);
+                rLeg.position.set(0.16 * scaleW, 0.36 * scaleH, 0);
+                ped.add(lLeg, rLeg);
+
+                // Kepala
+                const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), skinMat);
+                head.position.y = 1.82 * scaleH;
+                head.castShadow = true;
                 ped.add(head);
+
+                // Varian Rambut / Topi / Ransel Acak
+                const variantType = i % 4;
+                if (variantType === 1) {
+                    // Varian Topi
+                    const hat = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.26, 0.3, 0.18, 12),
+                        new THREE.MeshStandardMaterial({ color: shirtColors[(i + 2) % shirtColors.length] })
+                    );
+                    hat.position.y = 2.08 * scaleH;
+                    ped.add(hat);
+                } else if (variantType === 2) {
+                    // Varian Ransel (Kurir / Turis)
+                    const backpack = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.48, 0.55, 0.24),
+                        new THREE.MeshStandardMaterial({ color: 0x1e293b })
+                    );
+                    backpack.position.set(0, 1.2 * scaleH, -0.26);
+                    ped.add(backpack);
+                } else if (variantType === 3) {
+                    // Varian Kacamata
+                    const glasses = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.44, 0.1, 0.08),
+                        new THREE.MeshStandardMaterial({ color: 0x09090b })
+                    );
+                    glasses.position.set(0, 1.85 * scaleH, 0.2);
+                    ped.add(glasses);
+                }
 
                 const roadLine = (Math.floor(Math.random() * 7) - 3) * BLOCK_SIZE;
                 const side = Math.random() > 0.5 ? 7.5 : -7.5;
@@ -1022,6 +1252,267 @@
                 } else {
                     ped.position.set(posAlong, 0.3, roadLine + side);
                 }
+
+                const profile = npcRoles[i % npcRoles.length];
+                const npcName = `${firstNames[i % firstNames.length]} (${profile.role})`;
+
+                scene.add(ped);
+                pedestrians.push({
+                    mesh: ped,
+                    lLeg,
+                    rLeg,
+                    name: npcName,
+                    profile,
+                    cooldown: 0,
+                    walkPhase: Math.random() * Math.PI * 2,
+                    dir: Math.random() * Math.PI * 2,
+                    speed: 2.0 + Math.random() * 1.4,
+                    timer: Math.random() * 5
+                });
+            }
+        }
+
+        // ==========================================
+        // SISTEM QUEST RANDOM BERTAHAP
+        // ==========================================
+        function initQuestSystem() {
+            // Suar cahaya vertikal & cincin target 3D
+            const beamGeo = new THREE.CylinderGeometry(1.4, 1.4, 45, 16, 1, true);
+            const beamMat = new THREE.MeshBasicMaterial({
+                color: 0xfacc15,
+                transparent: true,
+                opacity: 0.28,
+                side: THREE.DoubleSide
+            });
+            questBeaconMesh = new THREE.Mesh(beamGeo, beamMat);
+            scene.add(questBeaconMesh);
+
+            const ringGeo = new THREE.RingGeometry(2.2, 3.4, 32);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide });
+            questRingMesh = new THREE.Mesh(ringGeo, ringMat);
+            questRingMesh.rotation.x = -Math.PI / 2;
+            scene.add(questRingMesh);
+
+            generateNextQuest();
+        }
+
+        function getRandomRoadPoint() {
+            let rx = 0, rz = 0, tries = 0;
+            do {
+                const grid = (Math.floor(Math.random() * 7) - 3) * BLOCK_SIZE;
+                const along = (Math.random() - 0.5) * (CITY_SIZE - 40);
+                if (Math.random() > 0.5) {
+                    rx = grid;
+                    rz = along;
+                } else {
+                    rx = along;
+                    rz = grid;
+                }
+                tries++;
+            } while (checkBuildingCollision(rx, rz, 3.0) && tries < 40);
+            return new THREE.Vector3(rx, 0, rz);
+        }
+
+        function generateNextQuest() {
+            const stage = questSystem.stage;
+            const reward = 350 + stage * 150;
+            const questTypes = ['delivery', 'time_trial', 'collect_cash', 'police_escape'];
+            const chosenType = questTypes[(stage - 1) % questTypes.length];
+
+            questSystem.collectedCount = 0;
+
+            if (chosenType === 'delivery') {
+                const target = getRandomRoadPoint();
+                questSystem.active = {
+                    type: 'delivery',
+                    title: 'Paket Rahasia VIP',
+                    desc: 'Antarkan paket menuju suar cahaya kuning di peta.',
+                    target,
+                    reward
+                };
+                setBeaconPosition(target, 0xfacc15);
+            } else if (chosenType === 'time_trial') {
+                const target = getRandomRoadPoint();
+                const limit = Math.max(28, 55 - stage * 2);
+                questSystem.timeLeft = limit;
+                questSystem.active = {
+                    type: 'time_trial',
+                    title: 'Balap Checkpoint Cepat',
+                    desc: 'Capai suar ungu sebelum waktu habis!',
+                    target,
+                    reward: reward + 200
+                };
+                setBeaconPosition(target, 0xc084fc);
+            } else if (chosenType === 'collect_cash') {
+                const needed = Math.min(6, 2 + Math.floor(stage / 2));
+                questSystem.targetCount = needed;
+                questSystem.active = {
+                    type: 'collect_cash',
+                    title: 'Kolektor Uang Jalanan',
+                    desc: `Kumpulkan ${needed} tumpukan uang hijau ($).`,
+                    target: null,
+                    reward
+                };
+                hideBeacon();
+            } else if (chosenType === 'police_escape') {
+                const targetStars = Math.min(3, 1 + Math.floor(stage / 3));
+                addWantedLevel(targetStars);
+                questSystem.active = {
+                    type: 'police_escape',
+                    title: 'Lolos dari Kejaran Polisi',
+                    desc: 'Hilangkan semua bintang Wanted untuk menyelesaikan misi!',
+                    target: null,
+                    reward: reward + 300
+                };
+                hideBeacon();
+            }
+
+            updateQuestHUD();
+        }
+
+        function setBeaconPosition(pos, colorHex) {
+            questBeaconMesh.visible = true;
+            questRingMesh.visible = true;
+            questBeaconMesh.position.set(pos.x, 22.5, pos.z);
+            questRingMesh.position.set(pos.x, 0.12, pos.z);
+            questBeaconMesh.material.color.setHex(colorHex);
+            questRingMesh.material.color.setHex(colorHex);
+        }
+
+        function hideBeacon() {
+            if (questBeaconMesh) questBeaconMesh.visible = false;
+            if (questRingMesh) questRingMesh.visible = false;
+        }
+
+        function completeCurrentQuest() {
+            const q = questSystem.active;
+            if (!q) return;
+            playerState.money += q.reward;
+            playSfx('cash');
+            showToast(`🏆 MISI #${questSystem.stage} SELESAI! Hadiah +$${q.reward}`);
+            questSystem.stage++;
+            generateNextQuest();
+        }
+
+        function updateQuestHUD() {
+            const q = questSystem.active;
+            if (!q) return;
+            document.getElementById('quest-stage-badge').textContent = `MISI #${questSystem.stage}`;
+            document.getElementById('quest-reward-badge').textContent = `+$${q.reward}`;
+            document.getElementById('quest-title').textContent = q.title;
+            document.getElementById('quest-desc').textContent = q.desc;
+
+            const timerEl = document.getElementById('quest-timer');
+            if (q.type === 'time_trial') {
+                timerEl.classList.remove('hidden');
+            } else {
+                timerEl.classList.add('hidden');
+            }
+        }
+
+        function updateQuestProgress(dt, activePos) {
+            const q = questSystem.active;
+            if (!q) return;
+
+            if (questRingMesh && questRingMesh.visible) {
+                questRingMesh.rotation.z += 2 * dt;
+            }
+
+            const progressEl = document.getElementById('quest-progress');
+
+            if (q.type === 'delivery' || q.type === 'time_trial') {
+                const dist = activePos.distanceTo(q.target);
+                progressEl.textContent = `Jarak: ${Math.round(dist)}m`;
+
+                if (q.type === 'time_trial') {
+                    questSystem.timeLeft -= dt;
+                    document.getElementById('quest-timer').textContent = `⏱️ ${Math.max(0, Math.ceil(questSystem.timeLeft))}s`;
+                    if (questSystem.timeLeft <= 0) {
+                        showToast('⏰ Waktu habis! Mengambil misi baru...');
+                        generateNextQuest();
+                        return;
+                    }
+                }
+
+                if (dist < 4.5) {
+                    completeCurrentQuest();
+                }
+            } else if (q.type === 'collect_cash') {
+                progressEl.textContent = `Terkumpul: ${questSystem.collectedCount} / ${q.targetCount}`;
+                if (questSystem.collectedCount >= q.targetCount) {
+                    completeCurrentQuest();
+                }
+            } else if (q.type === 'police_escape') {
+                progressEl.textContent = `Status: ${playerState.wanted} Bintang`;
+                if (playerState.wanted === 0) {
+                    completeCurrentQuest();
+                }
+            }
+        }
+
+        // ==========================================
+        // INTERAKSI DENGAN NPC
+        // ==========================================
+        function interactWithNearestNPC() {
+            const activePos = playerState.inVehicle
+                ? playerState.currentVehicle.mesh.position
+                : playerGroup.position;
+
+            let nearestNpc = null;
+            let minDist = 5.0;
+
+            pedestrians.forEach(ped => {
+                const d = activePos.distanceTo(ped.mesh.position);
+                if (d < minDist) {
+                    minDist = d;
+                    nearestNpc = ped;
+                }
+            });
+
+            if (!nearestNpc) {
+                showToast('Dekati warga kota (NPC) untuk menyapa!');
+                return;
+            }
+
+            // NPC berhenti dan menghadap pemain
+            const dx = activePos.x - nearestNpc.mesh.position.x;
+            const dz = activePos.z - nearestNpc.mesh.position.z;
+            nearestNpc.mesh.rotation.y = Math.atan2(dx, dz);
+            nearestNpc.timer = 4.0;
+
+            const dialogBox = document.getElementById('npc-dialog-box');
+            const nameEl = document.getElementById('npc-dialog-name');
+            const textEl = document.getElementById('npc-dialog-text');
+            const bonusEl = document.getElementById('npc-dialog-bonus');
+
+            nameEl.textContent = `👤 ${nearestNpc.name}`;
+            textEl.textContent = `"${nearestNpc.profile.greeting}"`;
+
+            if (nearestNpc.cooldown <= 0) {
+                nearestNpc.cooldown = 30;
+                const p = nearestNpc.profile;
+                if (p.rewardType === 'cash' || p.rewardType === 'tip') {
+                    playerState.money += p.amount;
+                    playSfx('cash');
+                    bonusEl.textContent = `🎁 Hadiah Interaksi: +$${p.amount}`;
+                } else if (p.rewardType === 'heal') {
+                    playerState.hp = Math.min(100, playerState.hp + p.amount);
+                    bonusEl.textContent = `❤️ Kesehatan Pulih: +${p.amount}%`;
+                } else if (p.rewardType === 'repair') {
+                    if (playerState.inVehicle && playerState.currentVehicle) {
+                        playerState.currentVehicle.hp = 100;
+                        bonusEl.textContent = `🔧 Kondisi Mobil Diperbaiki 100%!`;
+                    } else {
+                        playerState.money += 75;
+                        bonusEl.textContent = `🎁 Tips Mekanik: +$75`;
+                    }
+                }
+            } else {
+                bonusEl.textContent = '💬 Sudah menyapa warga ini baru saja.';
+            }
+
+            dialogBox.classList.remove('hidden');
+        }
 
                 scene.add(ped);
                 pedestrians.push({
@@ -1093,6 +1584,7 @@
                     case 'KeyD': case 'ArrowRight': keys.right = true; break;
                     case 'Space': keys.brake = true; handleJump(); break;
                     case 'KeyF': case 'Enter': toggleEnterExitVehicle(); break;
+                    case 'KeyE': interactWithNearestNPC(); break;
                     case 'KeyR': resetPlayerPosition(); break;
                     case 'KeyC': cycleCameraMode(); break;
                 }
@@ -1160,16 +1652,189 @@
             brakeBtn.addEventListener('mouseup', () => { keys.brake = false; });
 
             document.getElementById('btn-enter-car').addEventListener('click', toggleEnterExitVehicle);
+            document.getElementById('btn-interact-npc').addEventListener('click', interactWithNearestNPC);
+            document.getElementById('btn-close-dialog').addEventListener('click', () => {
+                document.getElementById('npc-dialog-box').classList.add('hidden');
+            });
             document.getElementById('btn-camera').addEventListener('click', cycleCameraMode);
-            document.getElementById('btn-pause').addEventListener('click', togglePauseGame);
-            document.getElementById('btn-hud-music').addEventListener('click', async () => {
-                audioSettings.bgmEnabled = !audioSettings.bgmEnabled;
-                if (audioSettings.bgmEnabled) {
-                    await startBackgroundMusic();
+// ... existing code ... -->
+                if (activePos.distanceTo(item.mesh.position) < 2.6) {
+                    playerState.money += item.value;
+                    playSfx('cash');
+                    scene.remove(item.mesh);
+                    moneyPickups.splice(i, 1);
+                    showToast(`💵 +$${item.value} Uang Ditemukan!`);
+
+                    if (questSystem.active && questSystem.active.type === 'collect_cash') {
+                        questSystem.collectedCount++;
+                    }
+
+                    // Spawn ulang uang baru agar tidak pernah habis
+                    spawnMoneyPickups(1);
+                }
+            }
+
+            // Update Pejalan Kaki (NPC)
+            pedestrians.forEach(ped => {
+                if (ped.cooldown > 0) ped.cooldown -= dt;
+                ped.timer -= dt;
+                if (ped.timer <= 0) {
+                    ped.timer = 2 + Math.random() * 4;
+                    ped.dir += (Math.random() - 0.5) * Math.PI;
+                }
+
+                const nx = ped.mesh.position.x + Math.sin(ped.dir) * ped.speed * dt;
+                const nz = ped.mesh.position.z + Math.cos(ped.dir) * ped.speed * dt;
+
+                if (!checkBuildingCollision(nx, nz, 0.7)) {
+                    ped.mesh.position.x = nx;
+                    ped.mesh.position.z = nz;
+                    ped.mesh.rotation.y = ped.dir;
+
+                    // Animasi langkah kaki NPC
+                    ped.walkPhase += dt * 8;
+                    if (ped.lLeg && ped.rLeg) {
+                        ped.lLeg.rotation.x = Math.sin(ped.walkPhase) * 0.45;
+                        ped.rLeg.rotation.x = -Math.sin(ped.walkPhase) * 0.45;
+                    }
                 } else {
-                    stopBackgroundMusic();
+                    ped.dir += Math.PI;
+                }
+
+                // Jika pemain menabrak pejalan kaki dengan mobil -> Wanted naik!
+                if (playerState.inVehicle && Math.abs(playerState.currentVehicle.speed) > 6) {
+                    if (activePos.distanceTo(ped.mesh.position) < 2.4) {
+                        addWantedLevel(1);
+                        ped.mesh.position.x += (Math.random() - 0.5) * 40;
+                        ped.mesh.position.z += (Math.random() - 0.5) * 40;
+                        showToast('🚨 Polisi melihatmu! Wanted Level Naik!');
+                    }
                 }
             });
+
+            // Update Progres Quest Random Bertahap
+            updateQuestProgress(dt, activePos);
+// ... existing code ... -->
+            // Titik Uang ($)
+            ctx.fillStyle = '#4ade80';
+            moneyPickups.forEach(m => {
+                const mx = (m.mesh.position.x - activePos.x) * scale;
+                const mz = (m.mesh.position.z - activePos.z) * scale;
+                if (Math.hypot(mx, mz) < 75) {
+                    ctx.fillRect(mx - 1.5, mz - 1.5, 3, 3);
+                }
+            });
+
+            // Titik Target Quest Aktif di Minimap
+            if (questSystem.active && questSystem.active.target) {
+                const qx = (questSystem.active.target.x - activePos.x) * scale;
+                const qz = (questSystem.active.target.z - activePos.z) * scale;
+                const distM = Math.hypot(qx, qz);
+                const clampedDist = Math.min(distM, 68);
+                const ang = Math.atan2(qz, qx);
+                ctx.fillStyle = questSystem.active.type === 'time_trial' ? '#c084fc' : '#facc15';
+                ctx.beginPath();
+                ctx.arc(Math.cos(ang) * clampedDist, Math.sin(ang) * clampedDist, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Titik Kendaraan & Polisi
+// ... existing code ... -->
+        // Buka / Tutup Modal Controls
+        document.getElementById('btn-open-controls').addEventListener('click', () => {
+            document.getElementById('controls-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-controls').addEventListener('click', () => {
+            document.getElementById('controls-modal').classList.add('hidden');
+        });
+        document.getElementById('btn-close-controls-bottom').addEventListener('click', () => {
+            document.getElementById('controls-modal').classList.add('hidden');
+        });
+
+        // Kontrol Modal Kustomisasi Karakter
+        const openCustomModal = () => {
+            document.getElementById('pause-modal').classList.add('hidden');
+            document.getElementById('custom-modal').classList.remove('hidden');
+        };
+        const closeCustomModal = () => {
+            document.getElementById('custom-modal').classList.add('hidden');
+            if (isGameRunning && isPaused) {
+                document.getElementById('pause-modal').classList.remove('hidden');
+            }
+        };
+        document.getElementById('btn-open-custom').addEventListener('click', openCustomModal);
+        document.getElementById('btn-pause-custom').addEventListener('click', openCustomModal);
+        document.getElementById('btn-hud-custom').addEventListener('click', () => {
+            if (isGameRunning && !isPaused) {
+                togglePauseGame();
+            }
+            openCustomModal();
+        });
+        document.getElementById('btn-close-custom').addEventListener('click', closeCustomModal);
+        document.getElementById('btn-save-custom').addEventListener('click', () => {
+            applyPlayerOutfit();
+            closeCustomModal();
+            showToast('👕 Gaya karakter berhasil diperbarui!');
+        });
+
+        function setupColorPicker(containerId, propKey) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    container.querySelectorAll('button').forEach(b => b.classList.remove('ring-2', 'ring-white'));
+                    btn.classList.add('ring-2', 'ring-white');
+                    playerOutfit[propKey] = btn.dataset.color;
+                    applyPlayerOutfit();
+                });
+            });
+        }
+        setupColorPicker('outfit-shirt-colors', 'shirt');
+        setupColorPicker('outfit-pants-colors', 'pants');
+        setupColorPicker('outfit-skin-colors', 'skin');
+
+        document.getElementById('toggle-hat').addEventListener('click', (e) => {
+            playerOutfit.hat = !playerOutfit.hat;
+            e.target.textContent = `🧢 Topi: ${playerOutfit.hat ? 'ON' : 'OFF'}`;
+            e.target.className = playerOutfit.hat
+                ? 'py-2.5 px-3 rounded-xl font-bold bg-amber-500 text-slate-950 cursor-pointer'
+                : 'py-2.5 px-3 rounded-xl font-bold bg-slate-800 text-white border border-slate-600 cursor-pointer';
+            applyPlayerOutfit();
+        });
+
+        document.getElementById('toggle-glasses').addEventListener('click', (e) => {
+            playerOutfit.glasses = !playerOutfit.glasses;
+            e.target.textContent = `🕶️ Kacamata: ${playerOutfit.glasses ? 'ON' : 'OFF'}`;
+            e.target.className = playerOutfit.glasses
+                ? 'py-2.5 px-3 rounded-xl font-bold bg-amber-500 text-slate-950 cursor-pointer'
+                : 'py-2.5 px-3 rounded-xl font-bold bg-slate-800 text-white border border-slate-600 cursor-pointer';
+            applyPlayerOutfit();
+        });
+
+        document.getElementById('btn-random-outfit').addEventListener('click', () => {
+            const shirts = ['#2563eb', '#dc2626', '#16a34a', '#f59e0b', '#9333ea', '#18181b', '#f8fafc'];
+            const pants = ['#1e293b', '#1d4ed8', '#78350f', '#3f3f46', '#e2e8f0'];
+            const skins = ['#fdba74', '#fed7aa', '#d97706', '#92400e', '#451a03'];
+            playerOutfit.shirt = shirts[Math.floor(Math.random() * shirts.length)];
+            playerOutfit.pants = pants[Math.floor(Math.random() * pants.length)];
+            playerOutfit.skin = skins[Math.floor(Math.random() * skins.length)];
+            playerOutfit.hat = Math.random() > 0.5;
+            playerOutfit.glasses = Math.random() > 0.3;
+
+            const hatBtn = document.getElementById('toggle-hat');
+            hatBtn.textContent = `🧢 Topi: ${playerOutfit.hat ? 'ON' : 'OFF'}`;
+            hatBtn.className = playerOutfit.hat
+                ? 'py-2.5 px-3 rounded-xl font-bold bg-amber-500 text-slate-950 cursor-pointer'
+                : 'py-2.5 px-3 rounded-xl font-bold bg-slate-800 text-white border border-slate-600 cursor-pointer';
+
+            const glassBtn = document.getElementById('toggle-glasses');
+            glassBtn.textContent = `🕶️ Kacamata: ${playerOutfit.glasses ? 'ON' : 'OFF'}`;
+            glassBtn.className = playerOutfit.glasses
+                ? 'py-2.5 px-3 rounded-xl font-bold bg-amber-500 text-slate-950 cursor-pointer'
+                : 'py-2.5 px-3 rounded-xl font-bold bg-slate-800 text-white border border-slate-600 cursor-pointer';
+
+            applyPlayerOutfit();
+        });
         }
 
         function bindTouchBtn(id, keyProp) {
