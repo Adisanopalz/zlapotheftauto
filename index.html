@@ -1220,7 +1220,23 @@
                 new THREE.BoxGeometry(width * 0.82, 0.6, length * 0.52),
                 cabinMat
             );
-            const hlRight = tlLeft.clone();
+            cabin.position.set(0, 1.22, -0.2);
+            cabin.castShadow = true;
+            carGroup.add(cabin);
+
+            const windshield = new THREE.Mesh(
+                new THREE.BoxGeometry(width * 0.84, 0.45, length * 0.54),
+                glassMat
+            );
+            windshield.position.set(0, 1.2, -0.2);
+            carGroup.add(windshield);
+
+            const headLightMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+            const hlLeft = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.1), headLightMat);
+            hlLeft.position.set(-0.7, 0.7, length / 2 + 0.02);
+            carGroup.add(hlLeft);
+
+            const hlRight = hlLeft.clone();
             hlRight.position.x = 0.7;
             carGroup.add(hlRight);
 
@@ -1409,25 +1425,6 @@
             }
 
             spawnBurstParticles(origin.clone().add(new THREE.Vector3(Math.sin(yaw) * 1.4, 0, Math.cos(yaw) * 1.4)), bulletColor, 4);
-        }
-
-            const dir = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).normalize();
-            origin.addScaledVector(dir, 1.5);
-
-            const bulletMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(0.18, 6, 6),
-                new THREE.MeshBasicMaterial({ color: 0xfef08a })
-            );
-            bulletMesh.position.copy(origin);
-            scene.add(bulletMesh);
-
-            bullets.push({
-                mesh: bulletMesh,
-                vel: dir.multiplyScalar(95),
-                life: 0.9
-            });
-
-            spawnBurstParticles(origin, 0xf59e0b, 4);
         }
 
         function spawnBurstParticles(pos, colorHex, count) {
