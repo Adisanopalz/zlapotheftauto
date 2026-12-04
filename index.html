@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Grand Theft City 3D - Open World</title>
+    <title>Grand Theft City 3D - Ultimate Open World</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -114,7 +114,7 @@
             </button>
 
             <button id="btn-toggle-music-preview" class="menu-btn w-full py-3.5 px-6 rounded-xl font-bold text-base text-emerald-400 uppercase tracking-wider flex items-center justify-between cursor-pointer">
-                <span>🎵 RADIO THEME</span>
+                <span>📻 RADIO STATION</span>
                 <span id="menu-music-status" class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">OFF</span>
             </button>
         </div>
@@ -124,7 +124,7 @@
             <div class="font-semibold text-slate-200 tracking-wide">
                 Make with <span class="text-rose-500 animate-pulse">❤️</span> by <span class="text-amber-400 font-extrabold">sanopalz</span>
             </div>
-            <div>v2.1 • Three.js & Tone.js Audio Engine</div>
+            <div>v3.0 Ultimate • Three.js & Tone.js Audio Engine</div>
         </div>
     </div>
 
@@ -261,20 +261,20 @@
                     <span class="font-bold text-amber-400 block mb-2 text-sm">🖥️ Keyboard & Mouse</span>
                     <ul class="space-y-1.5 text-slate-300">
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">W A S D</kbd> : Jalan / Setir Mobil</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">F</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Enter</kbd> : Naik / Turun Mobil</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Shift</kbd> : Lari Cepat / Nitro Mobil</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">F</kbd> : Naik / Turun Mobil</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Q</kbd> : Tembak / Aksi</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">E</kbd> : Interaksi / Sapa NPC</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Spasi</kbd> : Lompat / Rem Tangan</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">C</kbd> : Ganti Sudut Kamera</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">ESC</kbd> : Jeda / Pause Menu</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">C</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">ESC</kbd> : Kamera / Menu</li>
                     </ul>
                 </div>
                 <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700/60">
-                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🎯 Misi & Interaksi</span>
+                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🔥 Fitur Baru v3.0</span>
                     <ul class="space-y-1.5 text-slate-300">
-                        <li>• Selesaikan <strong>Quest Bertahap</strong> (suar kuning/ungu) untuk hadiah uang besar.</li>
-                        <li>• Dekati warga kota (NPC) dan tekan <strong>[E]</strong> untuk mengobrol & dapat bantuan.</li>
-                        <li>• Ubah tampilan karaktermu kapan saja lewat menu <strong>Style</strong>.</li>
-                        <li>• Masuk ke <strong>Lingkaran Hijau</strong> untuk memperbaiki kondisi mobil.</li>
+                        <li>• Gunakan <strong>Nitro Boost</strong> saat menyetir untuk kecepatan super!</li>
+                        <li>• Ganti <strong>Cat Mobil</strong> langsung lewat tombol di HUD saat di dalam mobil.</li>
+                        <li>• Dekati NPC bertanda <strong>[!]</strong> dan tekan <strong>[E]</strong> untuk bonus.</li>
+                        <li>• Ganti stasiun <strong>Radio</strong> kapan saja di jalanan.</li>
                     </ul>
                 </div>
             </div>
@@ -395,6 +395,13 @@
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                             <div id="car-hp-bar" class="h-full bg-amber-400 transition-all duration-150" style="width: 100%"></div>
                         </div>
+                        <div class="flex justify-between text-[10px] font-bold uppercase text-sky-300 mt-1.5 mb-0.5">
+                            <span>Nitro Boost</span>
+                            <span id="nitro-text">100%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="nitro-bar" class="h-full bg-sky-400 transition-all duration-100" style="width: 100%"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -442,22 +449,27 @@
             <div class="hidden lg:flex items-center gap-3 hud-panel px-4 py-2 rounded-full text-xs text-slate-300">
                 <span><strong class="text-white">WASD</strong> Gerak</span>
                 <span>•</span>
+                <span><strong class="text-sky-400">Shift</strong> Lari/Nitro</span>
+                <span>•</span>
                 <span><strong class="text-amber-400">F</strong> Mobil</span>
                 <span>•</span>
-                <span><strong class="text-sky-400">E</strong> Sapa NPC</span>
+                <span><strong class="text-rose-400">Q</strong> Tembak</span>
                 <span>•</span>
-                <span><strong class="text-emerald-400">Spasi</strong> Lompat/Rem</span>
+                <span><strong class="text-emerald-400">E</strong> Sapa NPC</span>
                 <span>•</span>
-                <span><strong class="text-rose-400">ESC</strong> Menu</span>
+                <span><strong class="text-slate-200">ESC</strong> Menu</span>
             </div>
 
             <div class="pointer-events-auto flex flex-col items-end gap-2.5">
-                <div class="flex gap-2">
+                <div class="flex flex-wrap justify-end gap-2">
+                    <button id="btn-car-paint" class="hidden hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-amber-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        🎨 Cat Mobil
+                    </button>
                     <button id="btn-hud-custom" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-sky-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         👕 Style
                     </button>
                     <button id="btn-hud-music" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-emerald-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
-                        🎵 ON
+                        📻 Radio
                     </button>
                     <button id="btn-camera" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-200 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         🎥 Cam
@@ -466,12 +478,20 @@
                         ⏸️ Menu
                     </button>
                 </div>
-                <div class="flex gap-2.5">
-                    <button id="btn-interact-npc" class="touch-control w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-sky-300 font-bold text-xs cursor-pointer">
+                <div class="flex gap-2">
+                    <button id="btn-shoot" class="touch-control w-14 h-16 rounded-2xl flex flex-col items-center justify-center text-rose-300 font-bold text-[10px] cursor-pointer">
+                        <span class="text-lg">🔫</span>
+                        <span>AKSI [Q]</span>
+                    </button>
+                    <button id="btn-nitro" class="touch-control w-14 h-16 rounded-2xl flex flex-col items-center justify-center text-amber-300 font-bold text-[10px] cursor-pointer">
+                        <span class="text-lg">🔥</span>
+                        <span>NITRO</span>
+                    </button>
+                    <button id="btn-interact-npc" class="touch-control w-14 h-16 rounded-2xl flex flex-col items-center justify-center text-sky-300 font-bold text-[10px] cursor-pointer">
                         <span class="text-lg">💬</span>
                         <span>SAPA [E]</span>
                     </button>
-                    <button id="btn-brake" class="touch-control w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-white font-bold text-xs cursor-pointer">
+                    <button id="btn-brake" class="touch-control w-14 h-16 rounded-2xl flex flex-col items-center justify-center text-white font-bold text-[10px] cursor-pointer">
                         <span class="text-lg">🛑</span>
                         <span>REM/LOMPAT</span>
                     </button>
@@ -486,17 +506,40 @@
 
     <script>
         // ==========================================
-        // AUDIO ENGINE & MUSIK PROSEDURAL (TONE.JS)
+        // AUDIO ENGINE & MULTI-CHANNEL RADIO (TONE.JS)
         // ==========================================
+        const radioStations = [
+            {
+                name: 'Synthwave City',
+                bpm: 98,
+                bass: ['C2', 'C2', 'G1', 'A#1', 'F1', 'F1', 'G1', 'G1'],
+                lead: ['G4', null, 'A#4', 'C5', 'D#5', 'D5', 'C5', 'A#4', 'G4', null, 'F4', 'G4', 'A#4', null, 'G4', null]
+            },
+            {
+                name: 'Night Drive Lo-Fi',
+                bpm: 82,
+                bass: ['A1', null, 'E2', null, 'F1', null, 'G1', null],
+                lead: ['C5', 'B4', 'A4', 'E4', 'F4', 'A4', 'G4', null, 'E4', 'G4', 'A4', 'C5', 'B4', null, 'A4', null]
+            },
+            {
+                name: 'Street Action Beat',
+                bpm: 118,
+                bass: ['E1', 'E1', 'G1', 'A1', 'E1', 'E1', 'B1', 'A1'],
+                lead: ['E4', 'G4', 'B4', 'E5', 'D5', 'B4', 'G4', 'E4', 'A4', 'C5', 'E5', 'D5', 'B4', 'G4', 'E4', null]
+            }
+        ];
+
         const audioSettings = {
             bgmEnabled: true,
             sfxEnabled: true,
             initialized: false,
-            isMusicPlaying: false
+            isMusicPlaying: false,
+            stationIndex: 0
         };
 
         let bgmLoop = null;
         let sfxSynth = null;
+        let noiseSynth = null;
 
         async function initAudioEngine() {
             if (audioSettings.initialized) return;
@@ -507,6 +550,12 @@
                 envelope: { attack: 0.01, decay: 0.12, sustain: 0.1, release: 0.2 }
             }).toDestination();
             sfxSynth.volume.value = -8;
+
+            noiseSynth = new Tone.NoiseSynth({
+                noise: { type: 'white' },
+                envelope: { attack: 0.005, decay: 0.12, sustain: 0 }
+            }).toDestination();
+            noiseSynth.volume.value = -10;
 
             const bassSynth = new Tone.MonoSynth({
                 oscillator: { type: 'sawtooth' },
@@ -522,31 +571,25 @@
             }).toDestination();
             leadSynth.volume.value = -16;
 
-            const bassNotes = ['C2', 'C2', 'G1', 'A#1', 'F1', 'F1', 'G1', 'G1'];
-            const leadNotes = [
-                'G4', null, 'A#4', 'C5',
-                'D#5', 'D5', 'C5', 'A#4',
-                'G4', null, 'F4', 'G4',
-                'A#4', null, 'G4', null
-            ];
             let step = 0;
-
             bgmLoop = new Tone.Loop((time) => {
                 if (!audioSettings.bgmEnabled) return;
-                const bNote = bassNotes[step % bassNotes.length];
+                const station = radioStations[audioSettings.stationIndex];
+                const bNote = station.bass[step % station.bass.length];
                 if (bNote) bassSynth.triggerAttackRelease(bNote, '8n', time);
 
-                const lNote = leadNotes[step % leadNotes.length];
+                const lNote = station.lead[step % station.lead.length];
                 if (lNote) leadSynth.triggerAttackRelease(lNote, '8n', time);
                 step++;
             }, '4n');
 
-            Tone.Transport.bpm.value = 96;
+            Tone.Transport.bpm.value = radioStations[0].bpm;
             audioSettings.initialized = true;
         }
 
         async function startBackgroundMusic() {
             await initAudioEngine();
+            Tone.Transport.bpm.value = radioStations[audioSettings.stationIndex].bpm;
             if (!audioSettings.isMusicPlaying && audioSettings.bgmEnabled) {
                 bgmLoop.start(0);
                 Tone.Transport.start();
@@ -563,10 +606,32 @@
             updateMusicUI();
         }
 
+        async function cycleRadioStation() {
+            if (!audioSettings.isMusicPlaying) {
+                audioSettings.bgmEnabled = true;
+                audioSettings.stationIndex = 0;
+                await startBackgroundMusic();
+                showToast(`📻 Radio ON: ${radioStations[0].name}`);
+            } else {
+                audioSettings.stationIndex++;
+                if (audioSettings.stationIndex >= radioStations.length) {
+                    audioSettings.stationIndex = 0;
+                    audioSettings.bgmEnabled = false;
+                    stopBackgroundMusic();
+                    showToast('📻 Radio Dimatikan');
+                } else {
+                    Tone.Transport.bpm.value = radioStations[audioSettings.stationIndex].bpm;
+                    updateMusicUI();
+                    showToast(`📻 Stasiun: ${radioStations[audioSettings.stationIndex].name}`);
+                }
+            }
+        }
+
         function updateMusicUI() {
-            const statusText = audioSettings.bgmEnabled && audioSettings.isMusicPlaying ? 'ON' : 'OFF';
-            document.getElementById('menu-music-status').textContent = statusText;
-            document.getElementById('btn-hud-music').textContent = `🎵 ${statusText}`;
+            const isOn = audioSettings.bgmEnabled && audioSettings.isMusicPlaying;
+            const stationName = radioStations[audioSettings.stationIndex].name;
+            document.getElementById('menu-music-status').textContent = isOn ? stationName : 'OFF';
+            document.getElementById('btn-hud-music').textContent = isOn ? `📻 ${stationName.split(' ')[0]}` : '📻 OFF';
             const toggleBgmBtn = document.getElementById('toggle-bgm');
             toggleBgmBtn.textContent = audioSettings.bgmEnabled ? 'ON' : 'OFF';
             toggleBgmBtn.className = audioSettings.bgmEnabled
@@ -583,6 +648,11 @@
                 sfxSynth.triggerAttackRelease(['C3', 'G3'], '8n', now);
             } else if (type === 'wanted') {
                 sfxSynth.triggerAttackRelease(['A5', 'D5'], '16n', now);
+            } else if (type === 'shoot') {
+                noiseSynth.triggerAttackRelease('16n', now);
+                sfxSynth.triggerAttackRelease('G2', '32n', now);
+            } else if (type === 'crash') {
+                noiseSynth.triggerAttackRelease('8n', now);
             }
         }
 
@@ -602,6 +672,9 @@
         const pedestrians = [];
         const moneyPickups = [];
         const repairZones = [];
+        const streetLampBulbs = [];
+        const bullets = [];
+        const particles = [];
 
         // State Pemain & Kustomisasi
         let playerGroup, leftLeg, rightLeg, leftArm, rightArm;
@@ -623,7 +696,9 @@
             currentVehicle: null,
             velY: 0,
             isGrounded: true,
-            walkCycle: 0
+            walkCycle: 0,
+            nitro: 100,
+            shootCooldown: 0
         };
 
         // State Sistem Quest Random Bertahap
@@ -638,13 +713,14 @@
         };
 
         // Kontrol Input & Kamera
-        const keys = { forward: false, backward: false, left: false, right: false, brake: false };
+        const keys = { forward: false, backward: false, left: false, right: false, brake: false, boost: false };
         let cameraYaw = 0;
         let cameraPitch = 0.35;
         let cameraMode = 0;
         let isDragging = false;
         let prevMouse = { x: 0, y: 0 };
         let toastTimeout = null;
+        let timeOfDayMode = 'day';
 
         // ==========================================
         // INISIALISASI THREE.JS & DUNIA 3D
@@ -696,7 +772,13 @@
         }
 
         function setCityTimeOfDay(mode) {
+            timeOfDayMode = mode;
             if (!scene) return;
+            const isNightOrSunset = mode === 'night' || mode === 'sunset';
+            streetLampBulbs.forEach(bulbMat => {
+                bulbMat.color.setHex(isNightOrSunset ? 0xfef08a : 0x64748b);
+            });
+
             if (mode === 'day') {
                 scene.background = new THREE.Color(0x87ceeb);
                 scene.fog = new THREE.FogExp2(0x87ceeb, 0.0032);
@@ -712,9 +794,9 @@
             } else if (mode === 'night') {
                 scene.background = new THREE.Color(0x090d16);
                 scene.fog = new THREE.FogExp2(0x090d16, 0.0042);
-                ambientLight.intensity = 0.32;
+                ambientLight.intensity = 0.35;
                 dirLight.color.setHex(0x60a5fa);
-                dirLight.intensity = 0.45;
+                dirLight.intensity = 0.48;
             }
         }
 
@@ -774,6 +856,22 @@
                 lineV.rotation.x = -Math.PI / 2;
                 lineV.position.set(pos, 0.03, 0);
                 scene.add(lineV);
+            }
+
+            // Tiang Lampu Jalan di Setiap Persimpangan
+            const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 });
+            for (let lx = -CITY_SIZE / 2 + BLOCK_SIZE; lx < CITY_SIZE / 2; lx += BLOCK_SIZE) {
+                for (let lz = -CITY_SIZE / 2 + BLOCK_SIZE; lz < CITY_SIZE / 2; lz += BLOCK_SIZE) {
+                    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 6.5, 8), poleMat);
+                    pole.position.set(lx + 7.5, 3.25, lz + 7.5);
+                    scene.add(pole);
+
+                    const bulbMat = new THREE.MeshBasicMaterial({ color: 0x64748b });
+                    const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.25, 0.45), bulbMat);
+                    bulb.position.set(lx + 7.1, 6.5, lz + 7.5);
+                    scene.add(bulb);
+                    streetLampBulbs.push(bulbMat);
+                }
             }
 
             const buildingColors = [
@@ -1054,6 +1152,16 @@
                 carGroup.add(sirenBlue);
             }
 
+            // Efek Api Nitro Knalpot
+            const nitroFlame = new THREE.Mesh(
+                new THREE.ConeGeometry(0.28, 1.1, 8),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 })
+            );
+            nitroFlame.rotation.x = -Math.PI / 2;
+            nitroFlame.position.set(0, 0.45, -length / 2 - 0.55);
+            nitroFlame.visible = false;
+            carGroup.add(nitroFlame);
+
             const wheelGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.32, 16);
             wheelGeo.rotateZ(Math.PI / 2);
             const wheelMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.8 });
@@ -1076,18 +1184,95 @@
 
             return {
                 mesh: carGroup,
+                bodyMat,
+                cabinMat,
+                nitroFlame,
                 wheels,
                 sirenRed,
                 sirenBlue,
                 type,
                 speed: 0,
-                maxSpeed: type === 'sport' ? 46 : (type === 'police' ? 42 : 34),
-                accel: type === 'sport' ? 28 : 20,
+                maxSpeed: type === 'sport' ? 48 : (type === 'police' ? 43 : 35),
+                accel: type === 'sport' ? 30 : 21,
                 steering: 0,
                 hp: 100,
                 isAI: true,
                 aiTimer: Math.random() * 4
             };
+        }
+
+        function paintCurrentVehicle() {
+            if (!playerState.inVehicle || !playerState.currentVehicle) return;
+            const car = playerState.currentVehicle;
+            if (car.type === 'police') {
+                showToast('🚨 Mobil polisi tidak bisa dicat ulang!');
+                return;
+            }
+            const colors = [0xf59e0b, 0xef4444, 0x3b82f6, 0x10b981, 0xa855f7, 0xec4899, 0x18181b, 0xf8fafc];
+            const nextColor = colors[Math.floor(Math.random() * colors.length)];
+            car.bodyMat.color.setHex(nextColor);
+            car.cabinMat.color.setHex(nextColor);
+            playSfx('cash');
+            showToast('🎨 Warna cat mobil berhasil diganti!');
+        }
+
+        // ==========================================
+        // SISTEM SENJATA & PARTIKEL 3D
+        // ==========================================
+        function fireWeapon() {
+            if (playerState.shootCooldown > 0) return;
+            playerState.shootCooldown = 0.28;
+            playSfx('shoot');
+
+            const origin = new THREE.Vector3();
+            let yaw = 0;
+
+            if (playerState.inVehicle && playerState.currentVehicle) {
+                origin.copy(playerState.currentVehicle.mesh.position);
+                origin.y += 1.1;
+                yaw = playerState.currentVehicle.mesh.rotation.y;
+            } else {
+                origin.copy(playerGroup.position);
+                origin.y += 1.4;
+                yaw = playerGroup.rotation.y;
+            }
+
+            const dir = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).normalize();
+            origin.addScaledVector(dir, 1.5);
+
+            const bulletMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(0.18, 6, 6),
+                new THREE.MeshBasicMaterial({ color: 0xfef08a })
+            );
+            bulletMesh.position.copy(origin);
+            scene.add(bulletMesh);
+
+            bullets.push({
+                mesh: bulletMesh,
+                vel: dir.multiplyScalar(95),
+                life: 0.9
+            });
+
+            spawnBurstParticles(origin, 0xf59e0b, 4);
+        }
+
+        function spawnBurstParticles(pos, colorHex, count) {
+            const geo = new THREE.BoxGeometry(0.22, 0.22, 0.22);
+            const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+            for (let i = 0; i < count; i++) {
+                const p = new THREE.Mesh(geo, mat);
+                p.position.copy(pos);
+                scene.add(p);
+                particles.push({
+                    mesh: p,
+                    vel: new THREE.Vector3(
+                        (Math.random() - 0.5) * 12,
+                        2 + Math.random() * 8,
+                        (Math.random() - 0.5) * 12
+                    ),
+                    life: 0.45 + Math.random() * 0.25
+                });
+            }
         }
 
         function spawnVehicles() {
@@ -1179,6 +1364,15 @@
                     ped.add(glasses);
                 }
 
+                // Penanda Interaksi [!] di Atas Kepala NPC
+                const marker = new THREE.Mesh(
+                    new THREE.OctahedronGeometry(0.22),
+                    new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+                );
+                marker.position.y = 2.45 * scaleH;
+                marker.visible = false;
+                ped.add(marker);
+
                 const roadLine = (Math.floor(Math.random() * 7) - 3) * BLOCK_SIZE;
                 const side = Math.random() > 0.5 ? 7.5 : -7.5;
                 const posAlong = (Math.random() - 0.5) * CITY_SIZE;
@@ -1197,6 +1391,7 @@
                     mesh: ped,
                     lLeg,
                     rLeg,
+                    marker,
                     name: npcName,
                     profile,
                     cooldown: 0,
@@ -1503,8 +1698,10 @@
                     case 'KeyS': case 'ArrowDown': keys.backward = true; break;
                     case 'KeyA': case 'ArrowLeft': keys.left = true; break;
                     case 'KeyD': case 'ArrowRight': keys.right = true; break;
+                    case 'ShiftLeft': case 'ShiftRight': keys.boost = true; break;
                     case 'Space': keys.brake = true; handleJump(); break;
                     case 'KeyF': case 'Enter': toggleEnterExitVehicle(); break;
+                    case 'KeyQ': fireWeapon(); break;
                     case 'KeyE': interactWithNearestNPC(); break;
                     case 'KeyR': resetPlayerPosition(); break;
                     case 'KeyC': cycleCameraMode(); break;
@@ -1517,6 +1714,7 @@
                     case 'KeyS': case 'ArrowDown': keys.backward = false; break;
                     case 'KeyA': case 'ArrowLeft': keys.left = false; break;
                     case 'KeyD': case 'ArrowRight': keys.right = false; break;
+                    case 'ShiftLeft': case 'ShiftRight': keys.boost = false; break;
                     case 'Space': keys.brake = false; break;
                 }
             });
@@ -1569,6 +1767,14 @@
             brakeBtn.addEventListener('mousedown', () => { keys.brake = true; handleJump(); });
             brakeBtn.addEventListener('mouseup', () => { keys.brake = false; });
 
+            const nitroBtn = document.getElementById('btn-nitro');
+            nitroBtn.addEventListener('touchstart', (e) => { e.preventDefault(); keys.boost = true; });
+            nitroBtn.addEventListener('touchend', (e) => { e.preventDefault(); keys.boost = false; });
+            nitroBtn.addEventListener('mousedown', () => { keys.boost = true; });
+            nitroBtn.addEventListener('mouseup', () => { keys.boost = false; });
+
+            document.getElementById('btn-shoot').addEventListener('click', fireWeapon);
+            document.getElementById('btn-car-paint').addEventListener('click', paintCurrentVehicle);
             document.getElementById('btn-enter-car').addEventListener('click', toggleEnterExitVehicle);
             document.getElementById('btn-interact-npc').addEventListener('click', interactWithNearestNPC);
             document.getElementById('btn-close-dialog').addEventListener('click', () => {
@@ -1576,15 +1782,7 @@
             });
             document.getElementById('btn-camera').addEventListener('click', cycleCameraMode);
             document.getElementById('btn-pause').addEventListener('click', togglePauseGame);
-            document.getElementById('btn-hud-music').addEventListener('click', async () => {
-                if (!audioSettings.isMusicPlaying) {
-                    audioSettings.bgmEnabled = true;
-                    await startBackgroundMusic();
-                } else {
-                    audioSettings.bgmEnabled = false;
-                    stopBackgroundMusic();
-                }
-            });
+            document.getElementById('btn-hud-music').addEventListener('click', cycleRadioStation);
         }
 
         function bindTouchBtn(id, keyProp) {
@@ -1623,6 +1821,7 @@
             if (playerState.inVehicle) {
                 const car = playerState.currentVehicle;
                 car.isAI = true;
+                if (car.nitroFlame) car.nitroFlame.visible = false;
                 playerState.inVehicle = false;
                 playerState.currentVehicle = null;
 
@@ -1633,6 +1832,7 @@
 
                 document.getElementById('car-hp-container').classList.add('hidden');
                 document.getElementById('speedo-box').classList.add('hidden');
+                document.getElementById('btn-car-paint').classList.add('hidden');
                 document.getElementById('enter-btn-label').textContent = 'NAIK [F]';
                 showToast('Keluar dari kendaraan');
             } else {
@@ -1655,6 +1855,7 @@
 
                     document.getElementById('car-hp-container').classList.remove('hidden');
                     document.getElementById('speedo-box').classList.remove('hidden');
+                    document.getElementById('btn-car-paint').classList.remove('hidden');
                     document.getElementById('enter-btn-label').textContent = 'TURUN [F]';
 
                     if (nearest.type === 'police') {
@@ -1662,7 +1863,7 @@
                         showToast('🚨 Kamu mencuri mobil polisi! Wanted +2');
                     } else {
                         addWantedLevel(1);
-                        showToast(`Mengendarai mobil ${nearest.type.toUpperCase()}`);
+                        showToast(`Mengendarai mobil ${nearest.type.toUpperCase()} (Tekan Shift untuk Nitro!)`);
                     }
                 } else {
                     showToast('Tidak ada mobil di dekatmu!');
@@ -1674,7 +1875,7 @@
         // UPDATE PERGERAKAN PEMAIN, KENDARAAN & DUNIA
         // ==========================================
         function updatePlayerMovement(dt) {
-            const moveSpeed = 11;
+            const moveSpeed = keys.boost ? 16.5 : 11;
             let moveX = 0;
             let moveZ = 0;
 
@@ -1703,7 +1904,7 @@
                 while (diff > Math.PI) diff -= Math.PI * 2;
                 playerGroup.rotation.y += diff * 12 * dt;
 
-                playerState.walkCycle += dt * 12;
+                playerState.walkCycle += dt * (keys.boost ? 17 : 12);
                 const swing = Math.sin(playerState.walkCycle) * 0.6;
                 leftLeg.rotation.x = swing;
                 rightLeg.rotation.x = -swing;
@@ -1743,8 +1944,23 @@
                 }
 
                 if (car === playerState.currentVehicle && playerState.inVehicle) {
+                    const isBoosting = keys.boost && playerState.nitro > 2 && keys.forward;
+                    if (isBoosting) {
+                        playerState.nitro = Math.max(0, playerState.nitro - 35 * dt);
+                        if (car.nitroFlame) {
+                            car.nitroFlame.visible = true;
+                            car.nitroFlame.scale.z = 0.8 + Math.random() * 0.6;
+                        }
+                    } else {
+                        playerState.nitro = Math.min(100, playerState.nitro + 12 * dt);
+                        if (car.nitroFlame) car.nitroFlame.visible = false;
+                    }
+
+                    const activeAccel = isBoosting ? car.accel * 1.75 : car.accel;
+                    const activeMax = isBoosting ? car.maxSpeed * 1.38 : car.maxSpeed;
+
                     if (keys.forward) {
-                        car.speed += car.accel * dt;
+                        car.speed += activeAccel * dt;
                     } else if (keys.backward) {
                         car.speed -= car.accel * 0.85 * dt;
                     } else {
@@ -1755,7 +1971,7 @@
                         car.speed *= Math.pow(0.02, dt);
                     }
 
-                    car.speed = Math.max(-car.maxSpeed * 0.45, Math.min(car.maxSpeed, car.speed));
+                    car.speed = Math.max(-car.maxSpeed * 0.45, Math.min(activeMax, car.speed));
 
                     if (Math.abs(car.speed) > 0.5) {
                         const steerDir = car.speed >= 0 ? 1 : -1;
@@ -1776,8 +1992,15 @@
                     } else {
                         if (Math.abs(car.speed) > 8) {
                             car.hp = Math.max(0, car.hp - Math.abs(car.speed) * 0.45);
+                            playSfx('crash');
+                            spawnBurstParticles(car.mesh.position.clone().add(new THREE.Vector3(0, 1, 0)), 0xfacc15, 8);
                         }
                         car.speed = -car.speed * 0.35;
+                    }
+
+                    // Efek Asap Saat Kondisi Mobil Kritis (< 35%)
+                    if (car.hp < 35 && Math.random() < 0.25) {
+                        spawnBurstParticles(car.mesh.position.clone().add(new THREE.Vector3(0, 1.2, 1.2)), 0x475569, 1);
                     }
 
                     const nearRepair = repairZones.some(rz => car.mesh.position.distanceTo(rz.position) < 4.2);
@@ -1801,6 +2024,8 @@
                     document.getElementById('speed-val').textContent = Math.round(Math.abs(car.speed) * 3.2);
                     document.getElementById('car-hp-text').textContent = `${Math.round(car.hp)}%`;
                     document.getElementById('car-hp-bar').style.width = `${car.hp}%`;
+                    document.getElementById('nitro-text').textContent = `${Math.round(playerState.nitro)}%`;
+                    document.getElementById('nitro-bar').style.width = `${playerState.nitro}%`;
 
                 } else if (car.isAI) {
                     const targetPos = playerState.inVehicle
@@ -1862,9 +2087,61 @@
         }
 
         function updateWorldEntities(dt) {
+            if (playerState.shootCooldown > 0) playerState.shootCooldown -= dt;
+
             const activePos = playerState.inVehicle
                 ? playerState.currentVehicle.mesh.position
                 : playerGroup.position;
+
+            // Update Peluru
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                const b = bullets[i];
+                b.life -= dt;
+                b.mesh.position.addScaledVector(b.vel, dt);
+
+                let hit = false;
+                if (checkBuildingCollision(b.mesh.position.x, b.mesh.position.z, 0.3)) {
+                    spawnBurstParticles(b.mesh.position, 0xfacc15, 5);
+                    hit = true;
+                }
+
+                vehicles.forEach(v => {
+                    if (!hit && v !== playerState.currentVehicle && b.mesh.position.distanceTo(v.mesh.position) < 2.4) {
+                        v.hp = Math.max(0, v.hp - 25);
+                        spawnBurstParticles(b.mesh.position, 0xf97316, 8);
+                        addWantedLevel(1);
+                        hit = true;
+                    }
+                });
+
+                pedestrians.forEach(ped => {
+                    if (!hit && b.mesh.position.distanceTo(ped.mesh.position) < 1.3) {
+                        spawnBurstParticles(b.mesh.position, 0xef4444, 6);
+                        addWantedLevel(1);
+                        ped.mesh.position.x += (Math.random() - 0.5) * 45;
+                        ped.mesh.position.z += (Math.random() - 0.5) * 45;
+                        hit = true;
+                    }
+                });
+
+                if (hit || b.life <= 0) {
+                    scene.remove(b.mesh);
+                    bullets.splice(i, 1);
+                }
+            }
+
+            // Update Partikel
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.life -= dt;
+                p.mesh.position.addScaledVector(p.vel, dt);
+                p.vel.y -= 18 * dt;
+                p.mesh.scale.setScalar(Math.max(0.01, p.life * 2));
+                if (p.life <= 0) {
+                    scene.remove(p.mesh);
+                    particles.splice(i, 1);
+                }
+            }
 
             for (let i = moneyPickups.length - 1; i >= 0; i--) {
                 const item = moneyPickups[i];
@@ -1892,6 +2169,12 @@
                 if (ped.timer <= 0) {
                     ped.timer = 2 + Math.random() * 4;
                     ped.dir += (Math.random() - 0.5) * Math.PI;
+                }
+
+                const distToPlayer = activePos.distanceTo(ped.mesh.position);
+                if (ped.marker) {
+                    ped.marker.visible = distToPlayer < 6.0;
+                    if (ped.marker.visible) ped.marker.rotation.y += 4 * dt;
                 }
 
                 const nx = ped.mesh.position.x + Math.sin(ped.dir) * ped.speed * dt;
@@ -2170,7 +2453,7 @@
                 audioSettings.bgmEnabled = false;
                 stopBackgroundMusic();
             }
-        });
+        document.getElementById('btn-toggle-music-preview').addEventListener('click', cycleRadioStation);
 
         document.getElementById('btn-open-settings').addEventListener('click', () => {
             document.getElementById('settings-modal').classList.remove('hidden');
