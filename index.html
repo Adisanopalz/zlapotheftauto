@@ -493,6 +493,83 @@
         let clock = new THREE.Clock();
         let isGameRunning = false;
         let isPaused = false;
+
+        // Parameter Kota
+        const CITY_SIZE = 360;
+        const BLOCK_SIZE = 60;
+        const ROAD_WIDTH = 14;
+        const buildings = [];
+        const vehicles = [];
+        const pedestrians = [];
+        const moneyPickups = [];
+        let repairZoneMesh;
+
+        // State Pemain
+        let playerGroup, leftLeg, rightLeg, leftArm, rightArm;
+        const playerState = {
+            hp: 100,
+            money: 500,
+            wanted: 0,
+            wantedTimer: 0,
+            inVehicle: false,
+            currentVehicle: null,
+            velY: 0,
+            isGrounded: true,
+            walkCycle: 0
+        };
+
+        // Kontrol Input
+        const keys = { forward: false, backward: false, left: false, right: false, brake: false };
+        let cameraYaw = 0;
+        let cameraPitch = 0.35;
+        let cameraMode = 0; // 0: Normal Behind, 1: Far Chase, 2: Top-Down GTA Klasik
+        let isDragging = false;
+        let prevMouse = { x: 0, y: 0 };
+        let toastTimeout = null;
+
+        // ==========================================
+        // INISIALISASI THREE.JS & DUNIA 3D
+        // ==========================================
+        function initThree() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x87ceeb);
+            scene.fog = new THREE.FogExp2(0x87ceeb, 0.0032);
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 500);
+            camera.position.set(0, 12, 22);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            document.getElementById('game-container').appendChild(renderer.domElement);
+
+            setupLights();
+            buildCity();
+            createPlayer();
+            spawnVehicles();
+            spawnPedestrians(28);
+            spawnMoneyPickups(24);
+            setupInputs();
+
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function createBuildingTexture(baseColor, winColor) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = baseColor;
+            ctx.fillRect(0, 0, 128, 256);
+
+            // Gambar jendela berpola grid
+            for (let y = 12; y < 244; y += 22) {
+                for (let x = 10; x < 118; x += 22) {
+                    ctx.fillStyle = Math.random() > 0.25 ? winColor : '#0f172a';
+                    ctx.fillRect(x, y, 14, 14);
                 }
             }
 
@@ -527,8 +604,7 @@
                 buildings.push({ minX: b.x - b.w/2, maxX: b.x + b.w/2, minZ: b.z - b.d/2, maxZ: b.z + b.d/2 });
             });
 
-            // Marka Jalan Putih
-            const lineMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+            // Marka Jalan Kuning
             const yellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
 
             for (let pos = -CITY_SIZE / 2; pos <= CITY_SIZE / 2; pos += BLOCK_SIZE) {
@@ -838,6 +914,25 @@
         function spawnVehicles() {
             const carConfigs = [
                 { type: 'sport', color: 0xf59e0b, x: 4, z: 14, rot: 0 },
+                { type: 'sport', color: 0xef4444, x: -60, z: 4, rot: Math.PI / 2 },
+                { type: 'sedan', color: 0x3b82f6, x: 60, z: -4, rot: -Math.PI / 2 },
+                { type: 'sedan', color: 0x10b981, x: -4, z: -60, rot: Math.PI },
+                { type: 'sport', color: 0xa855f7, x: 120, z: 60, rot: Math.PI },
+                { type: 'sedan', color: 0xf8fafc, x: -120, z: -60, rot: 0 },
+                { type: 'police', color: 0x111827, x: 60, z: 60, rot: Math.PI / 2 },
+                { type: 'police', color: 0x111827, x: -60, z: -120, rot: 0 },
+                { type: 'police', color: 0x111827, x: 120, z: -120, rot: -Math.PI / 2 }
+            ];
+
+            carConfigs.forEach(cfg => {
+                const car = createVehicleMesh(cfg.type, cfg.color);
+                car.mesh.position.set(cfg.x, 0, cfg.z);
+                car.mesh.rotation.y = cfg.rot;
+                scene.add(car.mesh);
+                vehicles.push(car);
+            });
+        }
+
         function setupLights() {
             // Cahaya Ambient
             ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
@@ -917,6 +1012,35 @@
                     dir: Math.random() * Math.PI * 2,
                     speed: 2.2 + Math.random() * 1.2,
                     timer: Math.random() * 5
+                });
+            }
+        }
+
+        function spawnMoneyPickups(count) {
+            const moneyGeo = new THREE.BoxGeometry(0.8, 0.4, 1.2);
+            const moneyMat = new THREE.MeshStandardMaterial({
+                color: 0x10b981,
+                emissive: 0x059669,
+                emissiveIntensity: 0.45
+            });
+
+            for (let i = 0; i < count; i++) {
+                const mesh = new THREE.Mesh(moneyGeo, moneyMat);
+                let rx = 0, rz = 0;
+                let tries = 0;
+                do {
+                    rx = (Math.random() - 0.5) * (CITY_SIZE - 20);
+                    rz = (Math.random() - 0.5) * (CITY_SIZE - 20);
+                    tries++;
+                } while (checkBuildingCollision(rx, rz, 1.5) && tries < 30);
+
+                mesh.position.set(rx, 0.8, rz);
+                mesh.castShadow = true;
+                scene.add(mesh);
+
+                moneyPickups.push({
+                    mesh,
+                    value: 100 + Math.floor(Math.random() * 4) * 50
                 });
             }
         }
@@ -1031,6 +1155,300 @@
             });
         }
 
+        function bindTouchBtn(id, keyProp) {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.addEventListener('touchstart', (e) => { e.preventDefault(); keys[keyProp] = true; });
+            btn.addEventListener('touchend', (e) => { e.preventDefault(); keys[keyProp] = false; });
+            btn.addEventListener('mousedown', () => { keys[keyProp] = true; });
+            btn.addEventListener('mouseup', () => { keys[keyProp] = false; });
+            btn.addEventListener('mouseleave', () => { keys[keyProp] = false; });
+        }
+
+        function handleJump() {
+            if (!playerState.inVehicle && playerState.isGrounded) {
+                playerState.velY = 8.5;
+                playerState.isGrounded = false;
+            }
+        }
+
+        function resetPlayerPosition() {
+            if (playerState.inVehicle) {
+                toggleEnterExitVehicle();
+            }
+            playerGroup.position.set(0, 0, 5);
+            showToast('Posisi direset ke Pusat Kota.');
+        }
+
+        function cycleCameraMode() {
+            cameraMode = (cameraMode + 1) % 3;
+            const labels = ['Kamera: Dekat', 'Kamera: Jauh', 'Kamera: Top-Down Klasik'];
+            showToast(labels[cameraMode]);
+        }
+
+        // ==========================================
+        // LOGIKA MASUK / KELUAR KENDARAAN
+        // ==========================================
+        function toggleEnterExitVehicle() {
+            if (playerState.inVehicle) {
+                // Keluar dari mobil
+                const car = playerState.currentVehicle;
+                car.isAI = true;
+                playerState.inVehicle = false;
+                playerState.currentVehicle = null;
+
+                const sideOffset = new THREE.Vector3(2.2, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), car.mesh.rotation.y);
+                playerGroup.position.copy(car.mesh.position).add(sideOffset);
+                playerGroup.position.y = 0;
+                playerGroup.visible = true;
+
+                document.getElementById('car-hp-container').classList.add('hidden');
+                document.getElementById('speedo-box').classList.add('hidden');
+                document.getElementById('enter-btn-label').textContent = 'NAIK [F]';
+                showToast('Keluar dari kendaraan');
+            } else {
+                // Cari mobil terdekat dalam jarak 5.5 meter
+                let nearest = null;
+                let minDist = 5.5;
+                vehicles.forEach(car => {
+                    const d = playerGroup.position.distanceTo(car.mesh.position);
+                    if (d < minDist) {
+                        minDist = d;
+                        nearest = car;
+                    }
+                });
+
+                if (nearest) {
+                    playerState.inVehicle = true;
+                    playerState.currentVehicle = nearest;
+                    nearest.isAI = false;
+                    playerGroup.visible = false;
+                    playSfx('car');
+
+                    document.getElementById('car-hp-container').classList.remove('hidden');
+                    document.getElementById('speedo-box').classList.remove('hidden');
+                    document.getElementById('enter-btn-label').textContent = 'TURUN [F]';
+
+                    // Jika mencuri mobil polisi, langsung dapat 2 bintang buronan!
+                    if (nearest.type === 'police') {
+                        addWantedLevel(2);
+                        showToast('🚨 Kamu mencuri mobil polisi! Wanted +2');
+                    } else {
+                        addWantedLevel(1);
+                        showToast(`Mengendarai mobil ${nearest.type.toUpperCase()}`);
+                    }
+                } else {
+                    showToast('Tidak ada mobil di dekatmu!');
+                }
+            }
+        }
+
+        // ==========================================
+        // PERGERAKAN PEMAIN & KENDARAAN
+        // ==========================================
+        function updatePlayerMovement(dt) {
+            const moveSpeed = 11;
+            let moveX = 0;
+            let moveZ = 0;
+
+            if (keys.forward) moveZ -= 1;
+            if (keys.backward) moveZ += 1;
+            if (keys.left) moveX -= 1;
+            if (keys.right) moveX += 1;
+
+            if (moveX !== 0 || moveZ !== 0) {
+                const inputAngle = Math.atan2(moveX, moveZ) + cameraYaw;
+                const vx = Math.sin(inputAngle) * moveSpeed * dt;
+                const vz = Math.cos(inputAngle) * moveSpeed * dt;
+
+                const nextX = playerGroup.position.x + vx;
+                const nextZ = playerGroup.position.z + vz;
+
+                if (!checkBuildingCollision(nextX, playerGroup.position.z, 0.65)) {
+                    playerGroup.position.x = nextX;
+                }
+                if (!checkBuildingCollision(playerGroup.position.x, nextZ, 0.65)) {
+                    playerGroup.position.z = nextZ;
+                }
+
+                // Rotasi karakter menghadap arah jalan
+                let diff = inputAngle - playerGroup.rotation.y;
+                while (diff < -Math.PI) diff += Math.PI * 2;
+                while (diff > Math.PI) diff -= Math.PI * 2;
+                playerGroup.rotation.y += diff * 12 * dt;
+
+                // Animasi ayunan tangan & kaki
+                playerState.walkCycle += dt * 12;
+                const swing = Math.sin(playerState.walkCycle) * 0.6;
+                leftLeg.rotation.x = swing;
+                rightLeg.rotation.x = -swing;
+                leftArm.rotation.x = -swing;
+                rightArm.rotation.x = swing;
+            } else {
+                leftLeg.rotation.x = 0;
+                rightLeg.rotation.x = 0;
+                leftArm.rotation.x = 0;
+                rightArm.rotation.x = 0;
+            }
+
+            // Gravitasi & Lompat
+            if (!playerState.isGrounded || playerGroup.position.y > 0) {
+                playerState.velY -= 22 * dt;
+                playerGroup.position.y += playerState.velY * dt;
+                if (playerGroup.position.y <= 0) {
+                    playerGroup.position.y = 0;
+                    playerState.velY = 0;
+                    playerState.isGrounded = true;
+                }
+            }
+        }
+
+        function updateVehicles(dt) {
+            const sirenFlash = Math.floor(Date.now() / 180) % 2 === 0;
+
+            vehicles.forEach(car => {
+                // Efek lampu sirine polisi
+                if (car.type === 'police' && car.sirenRed && car.sirenBlue) {
+                    const activePolice = (playerState.wanted > 0 && car.isAI) || car === playerState.currentVehicle;
+                    if (activePolice) {
+                        car.sirenRed.material.color.setHex(sirenFlash ? 0xff0000 : 0x330000);
+                        car.sirenBlue.material.color.setHex(!sirenFlash ? 0x0088ff : 0x001133);
+                    } else {
+                        car.sirenRed.material.color.setHex(0x550000);
+                        car.sirenBlue.material.color.setHex(0x001144);
+                    }
+                }
+
+                if (car === playerState.currentVehicle && playerState.inVehicle) {
+                    // KONTROL MOBIL OLEH PEMAIN
+                    if (keys.forward) {
+                        car.speed += car.accel * dt;
+                    } else if (keys.backward) {
+                        car.speed -= car.accel * 0.85 * dt;
+                    } else {
+                        car.speed *= Math.pow(0.25, dt);
+                    }
+
+                    if (keys.brake) {
+                        car.speed *= Math.pow(0.02, dt);
+                    }
+
+                    car.speed = Math.max(-car.maxSpeed * 0.45, Math.min(car.maxSpeed, car.speed));
+
+                    // Belok saat mobil bergerak
+                    if (Math.abs(car.speed) > 0.5) {
+                        const steerDir = car.speed >= 0 ? 1 : -1;
+                        const turnRate = 2.4 * steerDir;
+                        if (keys.left) car.mesh.rotation.y += turnRate * dt;
+                        if (keys.right) car.mesh.rotation.y -= turnRate * dt;
+                    }
+
+                    const vx = Math.sin(car.mesh.rotation.y) * car.speed * dt;
+                    const vz = Math.cos(car.mesh.rotation.y) * car.speed * dt;
+
+                    const nextX = car.mesh.position.x + vx;
+                    const nextZ = car.mesh.position.z + vz;
+
+                    if (!checkBuildingCollision(nextX, nextZ, 1.8)) {
+                        car.mesh.position.x = nextX;
+                        car.mesh.position.z = nextZ;
+                    } else {
+                        // Tabrakan gedung
+                        if (Math.abs(car.speed) > 8) {
+                            car.hp = Math.max(0, car.hp - Math.abs(car.speed) * 0.45);
+                        }
+                        car.speed = -car.speed * 0.35;
+                    }
+
+                    // Cek zona bengkel hijau (Repair)
+                    if (car.mesh.position.distanceTo(repairZoneMesh.position) < 4.2 && car.hp < 100) {
+                        car.hp = 100;
+                        showToast('🔧 Kondisi mobil telah diperbaiki 100%!');
+                    }
+
+                    // Jika mobil meledak/hancur
+                    if (car.hp <= 0) {
+                        triggerWasted('WASTED - KENDARAAN MELEDAK');
+                    }
+
+                    // Update Kamera mengikuti arah mobil perlahan jika tidak di-drag
+                    if (!isDragging && cameraMode !== 2) {
+                        const targetYaw = car.mesh.rotation.y + Math.PI;
+                        let diff = targetYaw - cameraYaw;
+                        while (diff < -Math.PI) diff += Math.PI * 2;
+                        while (diff > Math.PI) diff -= Math.PI * 2;
+                        cameraYaw += diff * 2.5 * dt;
+                    }
+
+                    // Update HUD Speedometer & HP Mobil
+                    document.getElementById('speed-val').textContent = Math.round(Math.abs(car.speed) * 3.2);
+                    document.getElementById('car-hp-text').textContent = `${Math.round(car.hp)}%`;
+                    document.getElementById('car-hp-bar').style.width = `${car.hp}%`;
+
+                } else if (car.isAI) {
+                    // KONTROL AI LALU LINTAS & POLISI PENGEJAR
+                    const targetPos = playerState.inVehicle
+                        ? playerState.currentVehicle.mesh.position
+                        : playerGroup.position;
+
+                    if (car.type === 'police' && playerState.wanted > 0) {
+                        // Polisi mengejar pemain
+                        const dx = targetPos.x - car.mesh.position.x;
+                        const dz = targetPos.z - car.mesh.position.z;
+                        const dist = Math.hypot(dx, dz);
+                        const desiredAngle = Math.atan2(dx, dz);
+
+                        let diff = desiredAngle - car.mesh.rotation.y;
+                        while (diff < -Math.PI) diff += Math.PI * 2;
+                        while (diff > Math.PI) diff -= Math.PI * 2;
+                        car.mesh.rotation.y += diff * 3.0 * dt;
+
+                        car.speed = Math.min(26 + playerState.wanted * 3, car.speed + 18 * dt);
+
+                        // Jika polisi menabrak / menangkap pemain
+                        if (dist < 3.4) {
+                            if (!playerState.inVehicle) {
+                                triggerWasted('BUSTED - TERTANGKAP POLISI');
+                            } else {
+                                playerState.currentVehicle.hp -= 18 * dt;
+                                playerState.hp = Math.max(0, playerState.hp - 8 * dt);
+                                if (playerState.hp <= 0) {
+                                    triggerWasted('BUSTED');
+                                }
+                            }
+                        }
+                    } else {
+                        // Lalu lintas kota normal
+                        car.aiTimer -= dt;
+                        if (car.aiTimer <= 0) {
+                            car.aiTimer = 3 + Math.random() * 4;
+                            if (Math.random() > 0.5) {
+                                car.mesh.rotation.y += (Math.random() > 0.5 ? 1 : -1) * (Math.PI / 2);
+                            }
+                        }
+                        car.speed = 14;
+                    }
+
+                    const vx = Math.sin(car.mesh.rotation.y) * car.speed * dt;
+                    const vz = Math.cos(car.mesh.rotation.y) * car.speed * dt;
+                    const nx = car.mesh.position.x + vx;
+                    const nz = car.mesh.position.z + vz;
+
+                    if (!checkBuildingCollision(nx, nz, 1.8)) {
+                        car.mesh.position.x = nx;
+                        car.mesh.position.z = nz;
+                    } else {
+                        car.mesh.rotation.y += Math.PI / 2;
+                    }
+                }
+
+                // Putar 4 roda mobil sesuai kecepatan
+                car.wheels.forEach(w => {
+                    w.rotation.x += car.speed * dt * 1.5;
+                });
+            });
+        }
+
         function updateWorldEntities(dt) {
             const activePos = playerState.inVehicle
                 ? playerState.currentVehicle.mesh.position
@@ -1044,6 +1462,7 @@
 
                 if (activePos.distanceTo(item.mesh.position) < 2.6) {
                     playerState.money += item.value;
+                    playSfx('cash');
                     scene.remove(item.mesh);
                     moneyPickups.splice(i, 1);
                     showToast(`💵 +$${item.value} Uang Ditemukan!`);
@@ -1094,43 +1513,81 @@
                         showToast('✨ Kamu berhasil lolos dari kejaran polisi!');
                     }
                 }
-                if (nearest) {
-                    playerState.inVehicle = true;
-                    playerState.currentVehicle = nearest;
-                    nearest.isAI = false;
-                    playerGroup.visible = false;
-                    playSfx('car');
+            }
 
-                    document.getElementById('car-hp-container').classList.remove('hidden');
-                    document.getElementById('speedo-box').classList.remove('hidden');
-                    document.getElementById('enter-btn-label').textContent = 'TURUN [F]';
+            // Update Tampilan Uang & HP
+            document.getElementById('money-display').textContent = `$${String(playerState.money).padStart(6, '0')}`;
+            document.getElementById('hp-text').textContent = `${Math.round(playerState.hp)}%`;
+            document.getElementById('hp-bar').style.width = `${playerState.hp}%`;
 
-                    // Jika mencuri mobil polisi, langsung dapat 2 bintang buronan!
-                    if (nearest.type === 'police') {
-                        addWantedLevel(2);
-                        showToast('🚨 Kamu mencuri mobil polisi! Wanted +2');
-                    } else {
-                        addWantedLevel(1);
-                        showToast(`Mengendarai mobil ${nearest.type.toUpperCase()}`);
-                    }
+            // Update Label Zona Wilayah
+            const zoneLabel = document.getElementById('zone-label');
+            if (Math.abs(activePos.x - 30) < 30 && Math.abs(activePos.z - 30) < 30) {
+                zoneLabel.textContent = 'Central Park & Bengkel';
+            } else if (activePos.x > 60) {
+                zoneLabel.textContent = 'East Financial District';
+            } else if (activePos.x < -60) {
+                zoneLabel.textContent = 'West Harbor Avenue';
+            } else {
+                zoneLabel.textContent = 'Downtown Central';
+            }
+        }
+
+        function addWantedLevel(amount) {
+            playerState.wanted = Math.min(5, playerState.wanted + amount);
+            playerState.wantedTimer = 18;
+            playSfx('wanted');
+            updateWantedHUD();
+        }
+
+        function updateWantedHUD() {
+            const box = document.getElementById('wanted-box');
+            if (playerState.wanted > 0) {
+                box.classList.add('wanted-active');
+            } else {
+                box.classList.remove('wanted-active');
+            }
+
+            for (let i = 1; i <= 5; i++) {
+                const star = document.getElementById(`star-${i}`);
+                if (i <= playerState.wanted) {
+                    star.className = 'text-lg text-amber-400 drop-shadow';
                 } else {
-                    showToast('Tidak ada mobil di dekatmu!');
+                    star.className = 'text-lg text-slate-600';
                 }
             }
         }
 
+        function showToast(text) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = text;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2800);
+        }
+
+        function triggerWasted(titleText) {
+            isGameRunning = false;
+            document.getElementById('wasted-title').textContent = titleText;
+            document.getElementById('wasted-screen').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // KAMERA 3D
+        // ==========================================
         function updateCamera() {
             const target = playerState.inVehicle
                 ? playerState.currentVehicle.mesh.position
                 : playerGroup.position;
 
             if (cameraMode === 2) {
-        function addWantedLevel(amount) {
-            playerState.wanted = Math.min(5, playerState.wanted + amount);
-            playerState.wantedTimer = 18; // Polisi mengejar selama 18 detik jika tidak berbuat onar lagi
-            playSfx('wanted');
-            updateWantedHUD();
-        }
+                // Kamera Top-Down GTA 1 / 2 Klasik
+                camera.position.lerp(new THREE.Vector3(target.x, 42, target.z + 10), 0.15);
+                camera.lookAt(target.x, 0, target.z);
+                return;
+            }
 
             const dist = cameraMode === 1 ? 15 : 8.5;
             const heightOffset = playerState.inVehicle ? 2.2 : 1.8;
@@ -1169,17 +1626,16 @@
             ctx.translate(cx, cy);
             ctx.rotate(cameraYaw);
 
-                if (activePos.distanceTo(item.mesh.position) < 2.6) {
-                    playerState.money += item.value;
-                    playSfx('cash');
-                    scene.remove(item.mesh);
-                    moneyPickups.splice(i, 1);
-                    showToast(`💵 +$${item.value} Uang Ditemukan!`);
-
-                    // Spawn ulang uang baru agar tidak pernah habis
-                    spawnMoneyPickups(1);
+            // Gambar blok bangunan pada radar
+            ctx.fillStyle = '#334155';
+            buildings.forEach(b => {
+                const bx = (b.minX - activePos.x) * scale;
+                const bz = (b.minZ - activePos.z) * scale;
+                const bw = (b.maxX - b.minX) * scale;
+                const bh = (b.maxZ - b.minZ) * scale;
+                if (Math.abs(bx) < 110 && Math.abs(bz) < 110) {
+                    ctx.fillRect(bx, bz, bw, bh);
                 }
-            }
             });
 
             // Zona Bengkel Hijau
