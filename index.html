@@ -502,7 +502,7 @@
         const vehicles = [];
         const pedestrians = [];
         const moneyPickups = [];
-        let repairZoneMesh;
+        const repairZones = [];
 
         // State Pemain
         let playerGroup, leftLeg, rightLeg, leftArm, rightArm;
@@ -667,6 +667,23 @@
                         const bd = blockD - 6;
                         const bh = 18 + Math.random() * 48;
                         spawnBuildingMesh(x, z, bw, bh, bd, buildingColors);
+                    } else {
+                        const splitX = Math.random() > 0.5;
+                        if (splitX) {
+                            const bw = (blockW - 10) / 2;
+                            const bd = blockD - 6;
+                            spawnBuildingMesh(x - bw / 2 - 2, z, bw, 16 + Math.random() * 42, bd, buildingColors);
+                            spawnBuildingMesh(x + bw / 2 + 2, z, bw, 16 + Math.random() * 42, bd, buildingColors);
+                        } else {
+                            const bw = blockW - 6;
+                            const bd = (blockD - 10) / 2;
+                            spawnBuildingMesh(x, z - bd / 2 - 2, bw, 16 + Math.random() * 42, bd, buildingColors);
+                            spawnBuildingMesh(x, z + bd / 2 + 2, bw, 16 + Math.random() * 42, bd, buildingColors);
+                        }
+                    }
+                }
+            }
+
             // 3 Zona Perbaikan Mobil (Pay 'n' Spray) tersebar di kota luas
             const repairCoords = [
                 { x: 0, z: 30 },
@@ -1361,7 +1378,8 @@
                     }
 
                     // Cek zona bengkel hijau (Repair)
-                    if (car.mesh.position.distanceTo(repairZoneMesh.position) < 4.2 && car.hp < 100) {
+                    const nearRepair = repairZones.some(rz => car.mesh.position.distanceTo(rz.position) < 4.2);
+                    if (nearRepair && car.hp < 100) {
                         car.hp = 100;
                         showToast('🔧 Kondisi mobil telah diperbaiki 100%!');
                     }
@@ -1640,9 +1658,15 @@
 
             // Zona Bengkel Hijau di Minimap
             ctx.fillStyle = '#10b981';
-            ctx.beginPath();
-            ctx.arc((0 - activePos.x) * scale, (30 - activePos.z) * scale, 4, 0, Math.PI * 2);
-            ctx.fill();
+            repairZones.forEach(rz => {
+                const rx = (rz.position.x - activePos.x) * scale;
+                const rzPos = (rz.position.z - activePos.z) * scale;
+                if (Math.hypot(rx, rzPos) < 75) {
+                    ctx.beginPath();
+                    ctx.arc(rx, rzPos, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
 
             // Titik Uang ($)
             ctx.fillStyle = '#4ade80';
@@ -1740,7 +1764,15 @@
         });
 
         // Tombol Preview Musik di Menu Utama
-        document.getElementById('btn-toggle-music-preview').addEventListener('click', cycleRadioStation);
+        document.getElementById('btn-toggle-music-preview').addEventListener('click', async () => {
+            if (!audioSettings.isMusicPlaying) {
+                audioSettings.bgmEnabled = true;
+                await startBackgroundMusic();
+            } else {
+                audioSettings.bgmEnabled = false;
+                stopBackgroundMusic();
+            }
+        });
 
         // Buka / Tutup Modal Settings
         document.getElementById('btn-open-settings').addEventListener('click', () => {
