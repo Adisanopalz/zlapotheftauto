@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Grand Theft City 3D - Ultimate Open World</title>
+    <title>Grand Theft City 3D - v4.0 Next-Gen Open World</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -124,7 +124,76 @@
             <div class="font-semibold text-slate-200 tracking-wide">
                 Make with <span class="text-rose-500 animate-pulse">❤️</span> by <span class="text-amber-400 font-extrabold">sanopalz</span>
             </div>
-            <div>v3.0 Ultimate • Three.js & Tone.js Audio Engine</div>
+            <div>v4.0 Next-Gen • Three.js & Tone.js Audio Engine</div>
+        </div>
+    </div>
+
+    <!-- Modal Shop & Upgrade (Ammu-Nation & Klinik) -->
+    <div id="shop-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+        <div class="max-w-md w-full hud-panel rounded-3xl p-6 md:p-7 border border-emerald-500/40 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white gta-font tracking-wide">🛒 CITY SHOP & UPGRADE</h2>
+                    <div id="shop-balance" class="text-xs font-bold text-emerald-400">Saldo: $500</div>
+                </div>
+                <button id="btn-close-shop" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+                <div class="flex items-center justify-between bg-slate-900/80 p-3 rounded-2xl border border-slate-700/60">
+                    <div>
+                        <div class="font-bold text-white text-sm">🔫 SMG Rapid-Fire</div>
+                        <div class="text-slate-400">Tembakan otomatis super cepat</div>
+                    </div>
+                    <button data-item="smg" data-cost="400" class="shop-buy-btn px-3.5 py-2 rounded-xl font-extrabold bg-amber-500 text-slate-950 cursor-pointer">
+                        $400
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-900/80 p-3 rounded-2xl border border-slate-700/60">
+                    <div>
+                        <div class="font-bold text-white text-sm">💥 Heavy Shotgun</div>
+                        <div class="text-slate-400">5 peluru menyebar daya hancur tinggi</div>
+                    </div>
+                    <button data-item="shotgun" data-cost="650" class="shop-buy-btn px-3.5 py-2 rounded-xl font-extrabold bg-amber-500 text-slate-950 cursor-pointer">
+                        $650
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-900/80 p-3 rounded-2xl border border-slate-700/60">
+                    <div>
+                        <div class="font-bold text-white text-sm">🩹 Paket Medkit (+50 HP)</div>
+                        <div class="text-slate-400">Memulihkan kesehatan karakter</div>
+                    </div>
+                    <button data-item="medkit" data-cost="150" class="shop-buy-btn px-3.5 py-2 rounded-xl font-extrabold bg-emerald-500 text-slate-950 cursor-pointer">
+                        $150
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-900/80 p-3 rounded-2xl border border-slate-700/60">
+                    <div>
+                        <div class="font-bold text-white text-sm">🛡️ Body Armor (+100%)</div>
+                        <div class="text-slate-400">Pelindung tambahan dari serangan</div>
+                    </div>
+                    <button data-item="armor" data-cost="300" class="shop-buy-btn px-3.5 py-2 rounded-xl font-extrabold bg-sky-400 text-slate-950 cursor-pointer">
+                        $300
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-900/80 p-3 rounded-2xl border border-slate-700/60">
+                    <div>
+                        <div class="font-bold text-white text-sm">🕵️ Hapus Wanted Polisi</div>
+                        <div class="text-slate-400">Hilangkan semua bintang buronan instan</div>
+                    </div>
+                    <button data-item="clear_wanted" data-cost="350" class="shop-buy-btn px-3.5 py-2 rounded-xl font-extrabold bg-rose-500 text-white cursor-pointer">
+                        $350
+                    </button>
+                </div>
+            </div>
+
+            <button id="btn-close-shop-bottom" class="w-full py-3 rounded-2xl font-extrabold text-xs text-slate-950 uppercase btn-action cursor-pointer">
+                Kembali Bermain
+            </button>
         </div>
     </div>
 
@@ -262,19 +331,19 @@
                     <ul class="space-y-1.5 text-slate-300">
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">W A S D</kbd> : Jalan / Setir Mobil</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Shift</kbd> : Lari Cepat / Nitro Mobil</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">F</kbd> : Naik / Turun Mobil</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Q</kbd> : Tembak / Aksi</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">F</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">H</kbd> : Naik Mobil / Klakson</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Q</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">1-3</kbd> : Tembak / Ganti Senjata</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">E</kbd> : Interaksi / Sapa NPC</li>
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">C</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">ESC</kbd> : Kamera / Menu</li>
                     </ul>
                 </div>
                 <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700/60">
-                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🔥 Fitur Baru v3.0</span>
+                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🔥 Fitur Baru v4.0</span>
                     <ul class="space-y-1.5 text-slate-300">
-                        <li>• Gunakan <strong>Nitro Boost</strong> saat menyetir untuk kecepatan super!</li>
-                        <li>• Ganti <strong>Cat Mobil</strong> langsung lewat tombol di HUD saat di dalam mobil.</li>
-                        <li>• Dekati NPC bertanda <strong>[!]</strong> dan tekan <strong>[E]</strong> untuk bonus.</li>
-                        <li>• Ganti stasiun <strong>Radio</strong> kapan saja di jalanan.</li>
+                        <li>• Buka <strong>🛒 Shop</strong> untuk beli <strong>SMG, Shotgun, Armor</strong> & hapus Wanted!</li>
+                        <li>• Tekan <strong>[H]</strong> atau tombol <strong>📯 Klakson</strong> untuk membunyikan klakson mobil.</li>
+                        <li>• Ambil <strong>Kotak Medkit (+)</strong> merah-putih di jalanan untuk pulihkan HP.</li>
+                        <li>• Lampu sorot mobil menyala otomatis saat suasana <strong>Malam/Senja</strong>.</li>
                     </ul>
                 </div>
             </div>
@@ -386,6 +455,13 @@
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                             <div id="hp-bar" class="h-full bg-rose-500 transition-all duration-150" style="width: 100%"></div>
                         </div>
+                        <div class="flex justify-between text-[10px] font-bold uppercase text-sky-300 mt-1.5 mb-0.5">
+                            <span>Armor & Senjata</span>
+                            <span id="weapon-label" class="text-amber-300">PISTOL</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="armor-bar" class="h-full bg-sky-400 transition-all duration-150" style="width: 0%"></div>
+                        </div>
                     </div>
                     <div id="car-hp-container" class="hidden">
                         <div class="flex justify-between text-[10px] font-bold uppercase text-amber-300 mb-0.5">
@@ -449,11 +525,11 @@
             <div class="hidden lg:flex items-center gap-3 hud-panel px-4 py-2 rounded-full text-xs text-slate-300">
                 <span><strong class="text-white">WASD</strong> Gerak</span>
                 <span>•</span>
-                <span><strong class="text-sky-400">Shift</strong> Lari/Nitro</span>
+                <span><strong class="text-sky-400">Shift</strong> Nitro</span>
                 <span>•</span>
-                <span><strong class="text-amber-400">F</strong> Mobil</span>
+                <span><strong class="text-amber-400">F/H</strong> Mobil/Klakson</span>
                 <span>•</span>
-                <span><strong class="text-rose-400">Q</strong> Tembak</span>
+                <span><strong class="text-rose-400">Q/1-3</strong> Senjata</span>
                 <span>•</span>
                 <span><strong class="text-emerald-400">E</strong> Sapa NPC</span>
                 <span>•</span>
@@ -461,20 +537,29 @@
             </div>
 
             <div class="pointer-events-auto flex flex-col items-end gap-2.5">
-                <div class="flex flex-wrap justify-end gap-2">
-                    <button id="btn-car-paint" class="hidden hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-amber-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
-                        🎨 Cat Mobil
+                <div class="flex flex-wrap justify-end gap-1.5">
+                    <button id="btn-hud-shop" class="hud-panel px-3 py-2 rounded-2xl text-xs font-extrabold text-emerald-300 border-emerald-500/40 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        🛒 Shop
                     </button>
-                    <button id="btn-hud-custom" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-sky-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                    <button id="btn-switch-weapon" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-rose-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        🔄 Senjata
+                    </button>
+                    <button id="btn-car-paint" class="hidden hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-amber-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        🎨 Cat
+                    </button>
+                    <button id="btn-horn" class="hidden hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-yellow-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        📯 Klakson
+                    </button>
+                    <button id="btn-hud-custom" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-sky-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         👕 Style
                     </button>
-                    <button id="btn-hud-music" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-emerald-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                    <button id="btn-hud-music" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-emerald-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         📻 Radio
                     </button>
-                    <button id="btn-camera" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-200 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                    <button id="btn-camera" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-slate-200 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         🎥 Cam
                     </button>
-                    <button id="btn-pause" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-amber-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                    <button id="btn-pause" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-amber-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         ⏸️ Menu
                     </button>
                 </div>
@@ -653,6 +738,8 @@
                 sfxSynth.triggerAttackRelease('G2', '32n', now);
             } else if (type === 'crash') {
                 noiseSynth.triggerAttackRelease('8n', now);
+            } else if (type === 'horn') {
+                sfxSynth.triggerAttackRelease(['F3', 'A3'], '8n', now);
             }
         }
 
@@ -671,8 +758,10 @@
         const vehicles = [];
         const pedestrians = [];
         const moneyPickups = [];
+        const medkitPickups = [];
         const repairZones = [];
         const streetLampBulbs = [];
+        const carHeadlightCones = [];
         const bullets = [];
         const particles = [];
 
@@ -689,6 +778,7 @@
 
         const playerState = {
             hp: 100,
+            armor: 0,
             money: 500,
             wanted: 0,
             wantedTimer: 0,
@@ -698,7 +788,9 @@
             isGrounded: true,
             walkCycle: 0,
             nitro: 100,
-            shootCooldown: 0
+            shootCooldown: 0,
+            currentWeapon: 'pistol',
+            unlockedWeapons: ['pistol']
         };
 
         // State Sistem Quest Random Bertahap
@@ -746,6 +838,7 @@
             spawnVehicles();
             spawnPedestrians(34);
             spawnMoneyPickups(24);
+            spawnMedkitPickups(10);
             initQuestSystem();
             setupInputs();
 
@@ -777,6 +870,9 @@
             const isNightOrSunset = mode === 'night' || mode === 'sunset';
             streetLampBulbs.forEach(bulbMat => {
                 bulbMat.color.setHex(isNightOrSunset ? 0xfef08a : 0x64748b);
+            });
+            carHeadlightCones.forEach(cone => {
+                cone.visible = isNightOrSunset;
             });
 
             if (mode === 'day') {
@@ -846,6 +942,7 @@
             });
 
             const yellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+            const whiteCrossMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
             for (let pos = -CITY_SIZE / 2; pos <= CITY_SIZE / 2; pos += BLOCK_SIZE) {
                 const lineH = new THREE.Mesh(new THREE.PlaneGeometry(CITY_SIZE, 0.4), yellowMat);
                 lineH.rotation.x = -Math.PI / 2;
@@ -856,6 +953,23 @@
                 lineV.rotation.x = -Math.PI / 2;
                 lineV.position.set(pos, 0.03, 0);
                 scene.add(lineV);
+            }
+
+            // Zebra Cross di Persimpangan Utama
+            for (let ix = -CITY_SIZE / 2 + BLOCK_SIZE; ix < CITY_SIZE / 2; ix += BLOCK_SIZE) {
+                for (let iz = -CITY_SIZE / 2 + BLOCK_SIZE; iz < CITY_SIZE / 2; iz += BLOCK_SIZE) {
+                    for (let stripe = -4; stripe <= 4; stripe += 2) {
+                        const zc1 = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 3.2), whiteCrossMat);
+                        zc1.rotation.x = -Math.PI / 2;
+                        zc1.position.set(ix + stripe, 0.04, iz + 8.5);
+                        scene.add(zc1);
+
+                        const zc2 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.1), whiteCrossMat);
+                        zc2.rotation.x = -Math.PI / 2;
+                        zc2.position.set(ix + 8.5, 0.04, iz + stripe);
+                        scene.add(zc2);
+                    }
+                }
             }
 
             // Tiang Lampu Jalan di Setiap Persimpangan
@@ -1106,25 +1220,25 @@
                 new THREE.BoxGeometry(width * 0.82, 0.6, length * 0.52),
                 cabinMat
             );
-            cabin.position.set(0, 1.25, -0.2);
-            cabin.castShadow = true;
-            carGroup.add(cabin);
-
-            const windshield = new THREE.Mesh(
-                new THREE.BoxGeometry(width * 0.84, 0.45, length * 0.54),
-                glassMat
-            );
-            windshield.position.set(0, 1.23, -0.2);
-            carGroup.add(windshield);
-
-            const headLightMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-            const hlLeft = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.2, 0.1), headLightMat);
-            hlLeft.position.set(-0.7, 0.7, length / 2 + 0.02);
-            carGroup.add(hlLeft);
-
-            const hlRight = hlLeft.clone();
+            const hlRight = tlLeft.clone();
             hlRight.position.x = 0.7;
             carGroup.add(hlRight);
+
+            // Sorotan Lampu Depan untuk Suasana Malam/Senja
+            const beamGeo = new THREE.ConeGeometry(1.6, 7.5, 12, 1, true);
+            beamGeo.rotateX(-Math.PI / 2);
+            const beamMat = new THREE.MeshBasicMaterial({
+                color: 0xfef08a,
+                transparent: true,
+                opacity: 0.16,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+            const headBeam = new THREE.Mesh(beamGeo, beamMat);
+            headBeam.position.set(0, 0.65, length / 2 + 3.7);
+            headBeam.visible = (timeOfDayMode === 'night' || timeOfDayMode === 'sunset');
+            carGroup.add(headBeam);
+            carHeadlightCones.push(headBeam);
 
             const tailLightMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
             const tlLeft = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.2, 0.1), tailLightMat);
@@ -1219,9 +1333,42 @@
         // ==========================================
         // SISTEM SENJATA & PARTIKEL 3D
         // ==========================================
+        function switchWeapon(forceType) {
+            if (forceType) {
+                if (playerState.unlockedWeapons.includes(forceType)) {
+                    playerState.currentWeapon = forceType;
+                } else {
+                    showToast(`Beli ${forceType.toUpperCase()} terlebih dahulu di 🛒 Shop!`);
+                    return;
+                }
+            } else {
+                const idx = playerState.unlockedWeapons.indexOf(playerState.currentWeapon);
+                const nextIdx = (idx + 1) % playerState.unlockedWeapons.length;
+                playerState.currentWeapon = playerState.unlockedWeapons[nextIdx];
+            }
+            document.getElementById('weapon-label').textContent = playerState.currentWeapon.toUpperCase();
+            showToast(`🔫 Senjata aktif: ${playerState.currentWeapon.toUpperCase()}`);
+        }
+
+        function honkCarHorn() {
+            if (!playerState.inVehicle || !playerState.currentVehicle) return;
+            playSfx('horn');
+            const carPos = playerState.currentVehicle.mesh.position;
+            pedestrians.forEach(ped => {
+                if (carPos.distanceTo(ped.mesh.position) < 16) {
+                    const away = ped.mesh.position.clone().sub(carPos);
+                    ped.dir = Math.atan2(away.x, away.z);
+                    ped.speed = 4.2;
+                    ped.timer = 2.0;
+                }
+            });
+            showToast('📯 Beep! Beep!');
+        }
+
         function fireWeapon() {
             if (playerState.shootCooldown > 0) return;
-            playerState.shootCooldown = 0.28;
+            const wType = playerState.currentWeapon;
+            playerState.shootCooldown = wType === 'smg' ? 0.11 : (wType === 'shotgun' ? 0.55 : 0.28);
             playSfx('shoot');
 
             const origin = new THREE.Vector3();
@@ -1236,6 +1383,33 @@
                 origin.y += 1.4;
                 yaw = playerGroup.rotation.y;
             }
+
+            const pellets = wType === 'shotgun' ? 5 : 1;
+            const bulletColor = wType === 'smg' ? 0x38bdf8 : (wType === 'shotgun' ? 0xf97316 : 0xfef08a);
+
+            for (let i = 0; i < pellets; i++) {
+                const spread = wType === 'shotgun' ? (i - 2) * 0.08 : (wType === 'smg' ? (Math.random() - 0.5) * 0.06 : 0);
+                const shotYaw = yaw + spread;
+                const dir = new THREE.Vector3(Math.sin(shotYaw), 0, Math.cos(shotYaw)).normalize();
+                const spawnPos = origin.clone().addScaledVector(dir, 1.5);
+
+                const bulletMesh = new THREE.Mesh(
+                    new THREE.SphereGeometry(wType === 'shotgun' ? 0.22 : 0.18, 6, 6),
+                    new THREE.MeshBasicMaterial({ color: bulletColor })
+                );
+                bulletMesh.position.copy(spawnPos);
+                scene.add(bulletMesh);
+
+                bullets.push({
+                    mesh: bulletMesh,
+                    vel: dir.multiplyScalar(wType === 'shotgun' ? 78 : 98),
+                    life: wType === 'shotgun' ? 0.45 : 0.9,
+                    damage: wType === 'shotgun' ? 35 : (wType === 'smg' ? 18 : 25)
+                });
+            }
+
+            spawnBurstParticles(origin.clone().add(new THREE.Vector3(Math.sin(yaw) * 1.4, 0, Math.cos(yaw) * 1.4)), bulletColor, 4);
+        }
 
             const dir = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).normalize();
             origin.addScaledVector(dir, 1.5);
@@ -1672,6 +1846,35 @@
             }
         }
 
+        function spawnMedkitPickups(count) {
+            const boxGeo = new THREE.BoxGeometry(0.9, 0.55, 0.9);
+            const boxMat = new THREE.MeshStandardMaterial({
+                color: 0xf8fafc,
+                emissive: 0xef4444,
+                emissiveIntensity: 0.35
+            });
+            const crossMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+
+            for (let i = 0; i < count; i++) {
+                const group = new THREE.Group();
+                const base = new THREE.Mesh(boxGeo, boxMat);
+                const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.6, 0.18), crossMat);
+                const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.6, 0.55), crossMat);
+                group.add(base, c1, c2);
+
+                let rx = 0, rz = 0, tries = 0;
+                do {
+                    rx = (Math.random() - 0.5) * (CITY_SIZE - 24);
+                    rz = (Math.random() - 0.5) * (CITY_SIZE - 24);
+                    tries++;
+                } while (checkBuildingCollision(rx, rz, 1.5) && tries < 30);
+
+                group.position.set(rx, 0.75, rz);
+                scene.add(group);
+                medkitPickups.push({ mesh: group });
+            }
+        }
+
         function checkBuildingCollision(x, z, radius) {
             for (let i = 0; i < buildings.length; i++) {
                 const b = buildings[i];
@@ -1701,7 +1904,11 @@
                     case 'ShiftLeft': case 'ShiftRight': keys.boost = true; break;
                     case 'Space': keys.brake = true; handleJump(); break;
                     case 'KeyF': case 'Enter': toggleEnterExitVehicle(); break;
+                    case 'KeyH': honkCarHorn(); break;
                     case 'KeyQ': fireWeapon(); break;
+                    case 'Digit1': switchWeapon('pistol'); break;
+                    case 'Digit2': switchWeapon('smg'); break;
+                    case 'Digit3': switchWeapon('shotgun'); break;
                     case 'KeyE': interactWithNearestNPC(); break;
                     case 'KeyR': resetPlayerPosition(); break;
                     case 'KeyC': cycleCameraMode(); break;
@@ -1774,6 +1981,8 @@
             nitroBtn.addEventListener('mouseup', () => { keys.boost = false; });
 
             document.getElementById('btn-shoot').addEventListener('click', fireWeapon);
+            document.getElementById('btn-switch-weapon').addEventListener('click', () => switchWeapon());
+            document.getElementById('btn-horn').addEventListener('click', honkCarHorn);
             document.getElementById('btn-car-paint').addEventListener('click', paintCurrentVehicle);
             document.getElementById('btn-enter-car').addEventListener('click', toggleEnterExitVehicle);
             document.getElementById('btn-interact-npc').addEventListener('click', interactWithNearestNPC);
@@ -1833,6 +2042,7 @@
                 document.getElementById('car-hp-container').classList.add('hidden');
                 document.getElementById('speedo-box').classList.add('hidden');
                 document.getElementById('btn-car-paint').classList.add('hidden');
+                document.getElementById('btn-horn').classList.add('hidden');
                 document.getElementById('enter-btn-label').textContent = 'NAIK [F]';
                 showToast('Keluar dari kendaraan');
             } else {
@@ -1856,6 +2066,7 @@
                     document.getElementById('car-hp-container').classList.remove('hidden');
                     document.getElementById('speedo-box').classList.remove('hidden');
                     document.getElementById('btn-car-paint').classList.remove('hidden');
+                    document.getElementById('btn-horn').classList.remove('hidden');
                     document.getElementById('enter-btn-label').textContent = 'TURUN [F]';
 
                     if (nearest.type === 'police') {
@@ -2050,7 +2261,12 @@
                                 triggerWasted('BUSTED - TERTANGKAP POLISI');
                             } else {
                                 playerState.currentVehicle.hp -= 18 * dt;
-                                playerState.hp = Math.max(0, playerState.hp - 8 * dt);
+                                const dmg = 8 * dt;
+                                if (playerState.armor > 0) {
+                                    playerState.armor = Math.max(0, playerState.armor - dmg);
+                                } else {
+                                    playerState.hp = Math.max(0, playerState.hp - dmg);
+                                }
                                 if (playerState.hp <= 0) {
                                     triggerWasted('BUSTED');
                                 }
@@ -2107,7 +2323,7 @@
 
                 vehicles.forEach(v => {
                     if (!hit && v !== playerState.currentVehicle && b.mesh.position.distanceTo(v.mesh.position) < 2.4) {
-                        v.hp = Math.max(0, v.hp - 25);
+                        v.hp = Math.max(0, v.hp - (b.damage || 25));
                         spawnBurstParticles(b.mesh.position, 0xf97316, 8);
                         addWantedLevel(1);
                         hit = true;
@@ -2160,6 +2376,19 @@
                     }
 
                     spawnMoneyPickups(1);
+                }
+            }
+
+            for (let i = medkitPickups.length - 1; i >= 0; i--) {
+                const mk = medkitPickups[i];
+                mk.mesh.rotation.y += 2.0 * dt;
+                if (activePos.distanceTo(mk.mesh.position) < 2.6 && playerState.hp < 100) {
+                    playerState.hp = Math.min(100, playerState.hp + 40);
+                    playSfx('cash');
+                    scene.remove(mk.mesh);
+                    medkitPickups.splice(i, 1);
+                    showToast('🩹 Medkit Diambil! Kesehatan +40%');
+                    spawnMedkitPickups(1);
                 }
             }
 
@@ -2221,6 +2450,7 @@
             document.getElementById('money-display').textContent = `$${String(playerState.money).padStart(6, '0')}`;
             document.getElementById('hp-text').textContent = `${Math.round(playerState.hp)}%`;
             document.getElementById('hp-bar').style.width = `${playerState.hp}%`;
+            document.getElementById('armor-bar').style.width = `${playerState.armor}%`;
 
             const zoneLabel = document.getElementById('zone-label');
             if (Math.abs(activePos.x - 30) < 30 && Math.abs(activePos.z - 30) < 30) {
@@ -2603,6 +2833,58 @@
             document.getElementById('pause-modal').classList.add('hidden');
             document.getElementById('hud').classList.add('hidden');
             document.getElementById('start-screen').classList.remove('hidden');
+        });
+
+        // Kontrol Modal Shop & Upgrade
+        const openShopModal = () => {
+            if (isGameRunning && !isPaused) isPaused = true;
+            document.getElementById('shop-balance').textContent = `Saldo: $${playerState.money}`;
+            document.getElementById('shop-modal').classList.remove('hidden');
+        };
+        const closeShopModal = () => {
+            document.getElementById('shop-modal').classList.add('hidden');
+            if (isGameRunning) isPaused = false;
+        };
+        document.getElementById('btn-hud-shop').addEventListener('click', openShopModal);
+        document.getElementById('btn-close-shop').addEventListener('click', closeShopModal);
+        document.getElementById('btn-close-shop-bottom').addEventListener('click', closeShopModal);
+
+        document.querySelectorAll('.shop-buy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.dataset.item;
+                const cost = parseInt(btn.dataset.cost, 10);
+                if (playerState.money < cost) {
+                    showToast('❌ Uang tidak cukup! Selesaikan misi atau ambil uang di jalan.');
+                    return;
+                }
+
+                if (item === 'smg') {
+                    if (!playerState.unlockedWeapons.includes('smg')) playerState.unlockedWeapons.push('smg');
+                    playerState.currentWeapon = 'smg';
+                    document.getElementById('weapon-label').textContent = 'SMG';
+                    showToast('🔫 SMG Rapid-Fire berhasil dibeli & dipasang!');
+                } else if (item === 'shotgun') {
+                    if (!playerState.unlockedWeapons.includes('shotgun')) playerState.unlockedWeapons.push('shotgun');
+                    playerState.currentWeapon = 'shotgun';
+                    document.getElementById('weapon-label').textContent = 'SHOTGUN';
+                    showToast('💥 Heavy Shotgun berhasil dibeli & dipasang!');
+                } else if (item === 'medkit') {
+                    playerState.hp = Math.min(100, playerState.hp + 50);
+                    showToast('🩹 Kesehatan bertambah +50%!');
+                } else if (item === 'armor') {
+                    playerState.armor = 100;
+                    showToast('🛡️ Body Armor penuh 100%!');
+                } else if (item === 'clear_wanted') {
+                    playerState.wanted = 0;
+                    updateWantedHUD();
+                    showToast('🕵️ Semua bintang Wanted telah dihapus!');
+                }
+
+                playerState.money -= cost;
+                playSfx('cash');
+                document.getElementById('shop-balance').textContent = `Saldo: $${playerState.money}`;
+                document.getElementById('money-display').textContent = `$${String(playerState.money).padStart(6, '0')}`;
+            });
         });
 
         document.getElementById('btn-respawn').addEventListener('click', () => {
