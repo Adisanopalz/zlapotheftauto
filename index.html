@@ -78,21 +78,21 @@
         <!-- Header Logo Game -->
         <div class="max-w-xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-bold tracking-widest uppercase rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40">
-                <span>★ OPEN WORLD 3D EDITION</span>
+                <span>★ MEGA MAP 2.5 EDITION</span>
             </div>
             <h1 class="text-5xl md:text-7xl font-extrabold italic tracking-tight text-white gta-font leading-none mb-2">
                 GRAND THEFT <span class="text-amber-400 block md:inline">CITY</span>
             </h1>
             <p class="text-slate-300 text-sm md:text-base max-w-md">
-                Jelajahi kota metropolitan 3D tanpa batas, kendarai mobil sport & polisi, kumpulkan uang tunai, dan jadilah penguasa jalanan.
+                Kota metropolitan 3D yang 2x lebih luas, NPC realistis, sistem Nitro Boost, klakson, dan 2 stasiun radio musik!
             </p>
         </div>
 
-        <!-- Navigasi Menu Utama (Play, Settings, Controls, Credits) -->
+        <!-- Navigasi Menu Utama -->
         <div class="my-auto max-w-sm w-full space-y-3">
             <button id="btn-start" class="w-full py-4 px-6 rounded-2xl font-extrabold text-xl text-slate-950 uppercase tracking-wider btn-action flex items-center justify-between cursor-pointer shadow-2xl">
                 <span>▶ PLAY GAME</span>
-                <span class="text-xs bg-slate-950/20 px-2.5 py-1 rounded-lg">FREE ROAM</span>
+                <span class="text-xs bg-slate-950/20 px-2.5 py-1 rounded-lg">MEGA CITY</span>
             </button>
 
             <button id="btn-open-settings" class="menu-btn w-full py-3.5 px-6 rounded-xl font-bold text-base text-white uppercase tracking-wider flex items-center justify-between cursor-pointer">
@@ -102,12 +102,12 @@
 
             <button id="btn-open-controls" class="menu-btn w-full py-3.5 px-6 rounded-xl font-bold text-base text-white uppercase tracking-wider flex items-center justify-between cursor-pointer">
                 <span>🎮 CONTROLS & GUIDE</span>
-                <span class="text-xs text-slate-400">Panduan</span>
+                <span class="text-xs text-slate-400">Panduan Baru</span>
             </button>
 
             <button id="btn-toggle-music-preview" class="menu-btn w-full py-3.5 px-6 rounded-xl font-bold text-base text-emerald-400 uppercase tracking-wider flex items-center justify-between cursor-pointer">
-                <span>🎵 RADIO THEME</span>
-                <span id="menu-music-status" class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">KLIK PLAY</span>
+                <span>📻 RADIO STATION</span>
+                <span id="menu-music-status" class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">WEST COAST</span>
             </button>
         </div>
 
@@ -116,7 +116,7 @@
             <div class="font-semibold text-slate-200 tracking-wide">
                 Make with <span class="text-rose-500 animate-pulse">❤️</span> by <span class="text-amber-400 font-extrabold">sanopalz</span>
             </div>
-            <div>v2.0 • Three.js & Tone.js Audio Engine</div>
+            <div>v2.5 • Expanded Map, Animated NPCs & Nitro Engine</div>
         </div>
     </div>
 
@@ -192,19 +192,19 @@
                     <span class="font-bold text-amber-400 block mb-2 text-sm">🖥️ Keyboard & Mouse</span>
                     <ul class="space-y-1.5 text-slate-300">
                         <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">W A S D</kbd> : Jalan / Setir Mobil</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">F</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Enter</kbd> : Naik / Turun Mobil</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Spasi</kbd> : Lompat / Rem Tangan</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">C</kbd> : Ganti Sudut Kamera</li>
-                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">ESC</kbd> : Jeda / Pause Menu</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">F</kbd> : Naik / Turun Mobil</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Shift</kbd> : Nitro Boost Mobil</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">H</kbd> : Klakson Mobil</li>
+                        <li><kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">Spasi</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600">C</kbd> : Lompat / Kamera</li>
                     </ul>
                 </div>
                 <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700/60">
-                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🎯 Tips Bermain</span>
+                    <span class="font-bold text-emerald-400 block mb-2 text-sm">🎯 Fitur Kota Baru</span>
                     <ul class="space-y-1.5 text-slate-300">
-                        <li>• Kumpulkan tumpukan uang hijau <strong>($)</strong> di jalanan.</li>
-                        <li>• Mencuri mobil polisi memberi <strong>2 Bintang Wanted</strong>.</li>
-                        <li>• Masuk ke <strong>Lingkaran Hijau</strong> di taman pusat untuk memperbaiki mobil.</li>
-                        <li>• Gunakan D-Pad & tombol layar sentuh jika bermain di HP.</li>
+                        <li>• Kota <strong>2x lebih luas</strong> dengan 6 distrik berbeda.</li>
+                        <li>• NPC warga kini berjalan realistis & bereaksi saat diklakson.</li>
+                        <li>• Terdapat <strong>3 Bengkel Hijau</strong> untuk memperbaiki mobil.</li>
+                        <li>• Ganti stasiun radio kapan saja lewat tombol <strong>📻 Radio</strong>.</li>
                     </ul>
                 </div>
             </div>
@@ -275,35 +275,26 @@
                     <div>
                         <div class="flex justify-between text-[10px] font-bold uppercase text-rose-300 mb-0.5">
                             <span>Kesehatan</span>
-                            <span id="hp-text">100%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                            <div id="hp-bar" class="h-full bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-200" style="width: 100%"></div>
-                        </div>
+                <!-- Speedometer & Nitro saat naik mobil -->
+                <div id="speedo-box" class="hidden hud-panel px-4 py-2 rounded-2xl text-right space-y-1">
+                    <div>
+                        <span id="speed-val" class="text-2xl font-black text-sky-400 gta-font">0</span>
+                        <span class="text-xs font-bold text-slate-300 uppercase ml-1">KM/H</span>
                     </div>
-                    <div id="car-hp-container" class="hidden">
-                        <div class="flex justify-between text-[10px] font-bold uppercase text-amber-300 mb-0.5">
-                            <span>Kondisi Mobil</span>
-                            <span id="car-hp-text">100%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                            <div id="car-hp-bar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-200" style="width: 100%"></div>
-                        </div>
+                    <div class="w-28 h-1.5 bg-slate-800 rounded-full overflow-hidden ml-auto">
+                        <div id="nitro-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-75" style="width: 100%"></div>
                     </div>
-                </div>
-
-                <!-- Speedometer saat naik mobil -->
-                <div id="speedo-box" class="hidden hud-panel px-4 py-2 rounded-2xl text-right">
-                    <span id="speed-val" class="text-2xl font-black text-sky-400 gta-font">0</span>
-                    <span class="text-xs font-bold text-slate-300 uppercase ml-1">KM/H</span>
                 </div>
             </div>
         </div>
 
         <!-- Notifikasi Tengah Layar -->
-        <div class="flex flex-col items-center justify-center pointer-events-none">
+        <div class="flex flex-col items-center justify-center pointer-events-none gap-2">
+            <div id="proximity-prompt" class="opacity-0 transition-opacity duration-200 bg-amber-500/95 text-slate-950 font-extrabold text-xs md:text-sm px-4 py-1.5 rounded-full shadow-lg">
+                🚗 Tekan [F] untuk masuk ke mobil
+            </div>
             <div id="toast-msg" class="opacity-0 transition-opacity duration-300 bg-slate-950/85 text-amber-300 font-bold text-sm md:text-base px-5 py-2.5 rounded-full border border-amber-500/40 shadow-xl">
-                Tekan [F] untuk masuk ke mobil
+                Selamat datang di Grand Theft City!
             </div>
         </div>
 
@@ -328,25 +319,34 @@
                 <span>•</span>
                 <span><strong class="text-amber-400">F</strong> Mobil</span>
                 <span>•</span>
-                <span><strong class="text-sky-400">Spasi</strong> Lompat/Rem</span>
+                <span><strong class="text-cyan-400">Shift</strong> Nitro</span>
+                <span>•</span>
+                <span><strong class="text-emerald-400">H</strong> Klakson</span>
                 <span>•</span>
                 <span><strong class="text-rose-400">ESC</strong> Menu</span>
             </div>
 
             <!-- Tombol Aksi Kanan -->
             <div class="pointer-events-auto flex flex-col items-end gap-2.5">
-                <div class="flex gap-2">
-                    <button id="btn-hud-music" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-emerald-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
-                        🎵 ON
+                <div class="flex flex-wrap justify-end gap-1.5">
+                    <button id="btn-horn" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-amber-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        📯 Klakson
                     </button>
-                    <button id="btn-camera" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-200 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                    <button id="btn-hud-music" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-emerald-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                        📻 West Coast
+                    </button>
+                    <button id="btn-camera" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-slate-200 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         🎥 Cam
                     </button>
-                    <button id="btn-pause" class="hud-panel px-3 py-2.5 rounded-2xl text-xs font-bold text-amber-400 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+                    <button id="btn-pause" class="hud-panel px-3 py-2 rounded-2xl text-xs font-bold text-rose-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
                         ⏸️ Menu
                     </button>
                 </div>
-                <div class="flex gap-3">
+                <div class="flex gap-2.5">
+                    <button id="btn-nitro" class="touch-control w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-cyan-300 font-bold text-xs cursor-pointer">
+                        <span class="text-lg">🔥</span>
+                        <span>NITRO</span>
+                    </button>
                     <button id="btn-brake" class="touch-control w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-white font-bold text-xs cursor-pointer">
                         <span class="text-lg">🛑</span>
                         <span>REM/LOMPAT</span>
@@ -376,13 +376,35 @@
 
     <script>
         // ==========================================
-        // AUDIO & MUSIK ENGINE (TONE.JS)
+        // AUDIO, RADIO STATIONS & MUSIK ENGINE (TONE.JS)
         // ==========================================
+        const radioStations = [
+            {
+                name: 'WEST COAST',
+                bpm: 96,
+                bass: ['C2', 'C2', 'Eb2', 'G2', 'Bb1', 'Bb1', 'G1', 'Bb1'],
+                lead: ['G4', null, 'Bb4', 'C5', null, 'Eb5', 'D5', 'Bb4']
+            },
+            {
+                name: 'SYNTHWAVE FM',
+                bpm: 112,
+                bass: ['A1', 'A1', 'F1', 'F1', 'C2', 'C2', 'G1', 'G1'],
+                lead: ['E5', 'C5', 'A4', 'C5', 'G5', 'E5', 'D5', 'B4']
+            },
+            {
+                name: 'RADIO OFF',
+                bpm: 96,
+                bass: [],
+                lead: []
+            }
+        ];
+
         const audioSettings = {
             bgmEnabled: true,
             sfxEnabled: true,
             isMusicPlaying: false,
-            initialized: false
+            initialized: false,
+            stationIndex: 0
         };
 
         let bgmLoop, bassSynth, leadSynth, drumMembrane, sfxSynth;
@@ -391,7 +413,6 @@
             if (audioSettings.initialized) return;
             await Tone.start();
 
-            // Bassline Synth gaya West Coast / GTA
             bassSynth = new Tone.MonoSynth({
                 oscillator: { type: 'sawtooth' },
                 envelope: { attack: 0.02, decay: 0.25, sustain: 0.3, release: 0.4 },
@@ -399,41 +420,34 @@
             }).toDestination();
             bassSynth.volume.value = -12;
 
-            // Lead Melody Synth
             leadSynth = new Tone.PolySynth(Tone.Synth, {
                 oscillator: { type: 'triangle' },
                 envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 0.8 }
             }).toDestination();
             leadSynth.volume.value = -16;
 
-            // Kick / Beat
             drumMembrane = new Tone.MembraneSynth().toDestination();
             drumMembrane.volume.value = -10;
 
-            // Efek Suara (SFX)
             sfxSynth = new Tone.PolySynth(Tone.Synth).toDestination();
             sfxSynth.volume.value = -8;
 
-            const bassNotes = ['C2', 'C2', 'Eb2', 'G2', 'Bb1', 'Bb1', 'G1', 'Bb1'];
-            const leadNotes = ['G4', null, 'Bb4', 'C5', null, 'Eb5', 'D5', 'Bb4'];
             let step = 0;
 
             bgmLoop = new Tone.Loop((time) => {
-                if (!audioSettings.bgmEnabled) return;
+                const station = radioStations[audioSettings.stationIndex];
+                if (!audioSettings.bgmEnabled || station.name === 'RADIO OFF') return;
 
-                // Kick pada ketukan genap
                 if (step % 2 === 0) {
                     drumMembrane.triggerAttackRelease('C1', '8n', time);
                 }
 
-                // Bassline
-                const bNote = bassNotes[step % bassNotes.length];
+                const bNote = station.bass[step % station.bass.length];
                 if (bNote) {
                     bassSynth.triggerAttackRelease(bNote, '8n', time);
                 }
 
-                // Lead Synth
-                const lNote = leadNotes[step % leadNotes.length];
+                const lNote = station.lead[step % station.lead.length];
                 if (lNote) {
                     leadSynth.triggerAttackRelease(lNote, '8n', time);
                 }
@@ -441,13 +455,15 @@
                 step++;
             }, '4n');
 
-            Tone.Transport.bpm.value = 96; // Tempo khas GTA San Andreas / Vice City groove
+            Tone.Transport.bpm.value = radioStations[0].bpm;
             audioSettings.initialized = true;
         }
 
         async function startBackgroundMusic() {
             await initAudioEngine();
-            if (!audioSettings.isMusicPlaying && audioSettings.bgmEnabled) {
+            const station = radioStations[audioSettings.stationIndex];
+            Tone.Transport.bpm.value = station.bpm;
+            if (!audioSettings.isMusicPlaying && audioSettings.bgmEnabled && station.name !== 'RADIO OFF') {
                 bgmLoop.start(0);
                 Tone.Transport.start();
                 audioSettings.isMusicPlaying = true;
@@ -463,10 +479,26 @@
             updateMusicUI();
         }
 
+        async function cycleRadioStation() {
+            audioSettings.stationIndex = (audioSettings.stationIndex + 1) % radioStations.length;
+            const station = radioStations[audioSettings.stationIndex];
+            if (station.name === 'RADIO OFF') {
+                audioSettings.bgmEnabled = false;
+                stopBackgroundMusic();
+            } else {
+                audioSettings.bgmEnabled = true;
+                await startBackgroundMusic();
+            }
+            if (isGameRunning) {
+                showToast(`📻 Stasiun Radio: ${station.name}`);
+            }
+        }
+
         function updateMusicUI() {
-            const statusText = audioSettings.bgmEnabled && audioSettings.isMusicPlaying ? 'ON' : 'OFF';
-            document.getElementById('menu-music-status').textContent = statusText;
-            document.getElementById('btn-hud-music').textContent = `🎵 ${statusText}`;
+            const station = radioStations[audioSettings.stationIndex];
+            const label = audioSettings.bgmEnabled ? station.name : 'RADIO OFF';
+            document.getElementById('menu-music-status').textContent = label;
+            document.getElementById('btn-hud-music').textContent = `📻 ${label}`;
             const toggleBgmBtn = document.getElementById('toggle-bgm');
             toggleBgmBtn.textContent = audioSettings.bgmEnabled ? 'ON' : 'OFF';
             toggleBgmBtn.className = audioSettings.bgmEnabled
@@ -483,26 +515,29 @@
                 sfxSynth.triggerAttackRelease(['C3', 'G3'], '8n', now);
             } else if (type === 'wanted') {
                 sfxSynth.triggerAttackRelease(['A5', 'D5'], '16n', now);
+            } else if (type === 'horn') {
+                sfxSynth.triggerAttackRelease(['F3', 'A3'], '8n', now);
             }
         }
 
         // ==========================================
-        // INISIALISASI VARIABEL & STATE GAME
+        // INISIALISASI VARIABEL & STATE GAME (MEGA MAP)
         // ==========================================
         let scene, camera, renderer, ambientLight, dirLight;
         let clock = new THREE.Clock();
         let isGameRunning = false;
         let isPaused = false;
 
-        // Parameter Kota
-        const CITY_SIZE = 360;
+        // Parameter Kota (Diperbesar 2x lipat menjadi 720x720!)
+        const CITY_SIZE = 720;
         const BLOCK_SIZE = 60;
         const ROAD_WIDTH = 14;
         const buildings = [];
         const vehicles = [];
         const pedestrians = [];
         const moneyPickups = [];
-        let repairZoneMesh;
+        const repairZones = [];
+        const streetLights = [];
 
         // State Pemain
         let playerGroup, leftLeg, rightLeg, leftArm, rightArm;
@@ -515,14 +550,15 @@
             currentVehicle: null,
             velY: 0,
             isGrounded: true,
-            walkCycle: 0
+            walkCycle: 0,
+            nitro: 100
         };
 
         // Kontrol Input
-        const keys = { forward: false, backward: false, left: false, right: false, brake: false };
+        const keys = { forward: false, backward: false, left: false, right: false, brake: false, nitro: false };
         let cameraYaw = 0;
         let cameraPitch = 0.35;
-        let cameraMode = 0; // 0: Normal Behind, 1: Far Chase, 2: Top-Down GTA Klasik
+        let cameraMode = 0;
         let isDragging = false;
         let prevMouse = { x: 0, y: 0 };
         let toastTimeout = null;
@@ -533,9 +569,9 @@
         function initThree() {
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x87ceeb);
-            scene.fog = new THREE.FogExp2(0x87ceeb, 0.0032);
+            scene.fog = new THREE.FogExp2(0x87ceeb, 0.0022);
 
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 500);
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 650);
             camera.position.set(0, 12, 22);
 
             renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -549,8 +585,8 @@
             buildCity();
             createPlayer();
             spawnVehicles();
-            spawnPedestrians(28);
-            spawnMoneyPickups(24);
+            spawnPedestrians(55);
+            spawnMoneyPickups(50);
             setupInputs();
 
             window.addEventListener('resize', onWindowResize);
@@ -581,14 +617,14 @@
 
         function buildCity() {
             // Tanah / Aspal Dasar
-            const groundGeo = new THREE.PlaneGeometry(CITY_SIZE + 120, CITY_SIZE + 120);
+            const groundGeo = new THREE.PlaneGeometry(CITY_SIZE + 160, CITY_SIZE + 160);
             const groundMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.9 });
             const ground = new THREE.Mesh(groundGeo, groundMat);
             ground.rotation.x = -Math.PI / 2;
             ground.receiveShadow = true;
             scene.add(ground);
 
-            // Pembatas Tepi Kota (Tembok Laut / Pelabuhan)
+            // Pembatas Tepi Kota (Tembok Pelabuhan / Laut)
             const borderMat = new THREE.MeshStandardMaterial({ color: 0x475569 });
             const halfLimit = CITY_SIZE / 2 + 12;
             const borders = [
@@ -604,21 +640,33 @@
                 buildings.push({ minX: b.x - b.w/2, maxX: b.x + b.w/2, minZ: b.z - b.d/2, maxZ: b.z + b.d/2 });
             });
 
-            // Marka Jalan Kuning
+            // Marka Jalan Kuning & Lampu Jalan
             const yellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+            const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 });
+            const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
 
             for (let pos = -CITY_SIZE / 2; pos <= CITY_SIZE / 2; pos += BLOCK_SIZE) {
-                // Garis tengah jalan horizontal
                 const lineH = new THREE.Mesh(new THREE.PlaneGeometry(CITY_SIZE, 0.4), yellowMat);
                 lineH.rotation.x = -Math.PI / 2;
                 lineH.position.set(0, 0.03, pos);
                 scene.add(lineH);
 
-                // Garis tengah jalan vertikal
                 const lineV = new THREE.Mesh(new THREE.PlaneGeometry(0.4, CITY_SIZE), yellowMat);
                 lineV.rotation.x = -Math.PI / 2;
                 lineV.position.set(pos, 0.03, 0);
                 scene.add(lineV);
+
+                // Lampu jalan di persimpangan utama
+                for (let cross = -CITY_SIZE / 2 + BLOCK_SIZE; cross < CITY_SIZE / 2; cross += BLOCK_SIZE * 2) {
+                    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 6, 6), poleMat);
+                    pole.position.set(pos + 7.5, 3, cross + 7.5);
+                    scene.add(pole);
+
+                    const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.25, 0.6), bulbMat);
+                    bulb.position.set(pos + 7.5, 6, cross + 7.5);
+                    scene.add(bulb);
+                    streetLights.push(bulb);
+                }
             }
 
             // Blok Bangunan & Taman Kota
@@ -627,7 +675,8 @@
                 { base: '#1e293b', win: '#bae6fd' },
                 { base: '#475569', win: '#fde047' },
                 { base: '#3f3f46', win: '#e0f2fe' },
-                { base: '#4b5563', win: '#fed7aa' }
+                { base: '#4b5563', win: '#fed7aa' },
+                { base: '#1e1b4b', win: '#c084fc' }
             ];
 
             const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.8 });
@@ -644,14 +693,17 @@
                     sidewalk.receiveShadow = true;
                     scene.add(sidewalk);
 
-                    // Blok tengah (x == 30 && z == 30) dijadikan Taman Kota & Bengkel Perbaikan
-                    if (Math.abs(x - 30) < 5 && Math.abs(z - 30) < 5) {
+                    // 3 Taman Kota di titik berbeda
+                    const isPark = (Math.abs(x - 30) < 5 && Math.abs(z - 30) < 5) ||
+                                   (Math.abs(x + 150) < 5 && Math.abs(z + 150) < 5) ||
+                                   (Math.abs(x - 210) < 5 && Math.abs(z + 90) < 5);
+
+                    if (isPark) {
                         const park = new THREE.Mesh(new THREE.BoxGeometry(blockW - 2, 0.35, blockD - 2), grassMat);
                         park.position.set(x, 0.18, z);
                         park.receiveShadow = true;
                         scene.add(park);
 
-                        // Pohon-pohon di taman
                         for (let tx = -12; tx <= 12; tx += 12) {
                             for (let tz = -12; tz <= 12; tz += 12) {
                                 createTree(x + tx, z + tz);
@@ -665,49 +717,31 @@
                     if (subBuildings === 1) {
                         const bw = blockW - 6;
                         const bd = blockD - 6;
-                        const bh = 18 + Math.random() * 48;
+                        const bh = 20 + Math.random() * 58;
                         spawnBuildingMesh(x, z, bw, bh, bd, buildingColors);
                     } else {
                         const bw = (blockW - 8) / 2;
                         const bd = blockD - 6;
-                        spawnBuildingMesh(x - bw/2 - 1.5, z, bw, 15 + Math.random() * 40, bd, buildingColors);
-                        spawnBuildingMesh(x + bw/2 + 1.5, z, bw, 20 + Math.random() * 50, bd, buildingColors);
+                        spawnBuildingMesh(x - bw/2 - 1.5, z, bw, 18 + Math.random() * 45, bd, buildingColors);
+                        spawnBuildingMesh(x + bw/2 + 1.5, z, bw, 22 + Math.random() * 60, bd, buildingColors);
                     }
                 }
             }
 
-            // Zona Perbaikan Mobil (Pay 'n' Spray / Repair Circle)
+            // 3 Zona Perbaikan Mobil (Pay 'n' Spray) tersebar di kota luas
+            const repairCoords = [
+                { x: 0, z: 30 },
+                { x: -180, z: -150 },
+                { x: 180, z: -90 }
+            ];
             const repairGeo = new THREE.RingGeometry(2.5, 3.8, 32);
             const repairMat = new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide });
-            repairZoneMesh = new THREE.Mesh(repairGeo, repairMat);
-            repairZoneMesh.rotation.x = -Math.PI / 2;
-            repairZoneMesh.position.set(0, 0.08, 30);
-            scene.add(repairZoneMesh);
-        }
-
-        function spawnBuildingMesh(x, z, w, h, d, palette) {
-            const theme = palette[Math.floor(Math.random() * palette.length)];
-            const tex = createBuildingTexture(theme.base, theme.win);
-            tex.repeat.set(Math.max(1, Math.round(w / 10)), Math.max(1, Math.round(h / 15)));
-
-            const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 });
-            const roofMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 });
-
-            const mesh = new THREE.Mesh(
-                new THREE.BoxGeometry(w, h, d),
-                [mat, mat, roofMat, roofMat, mat, mat]
-            );
-            mesh.position.set(x, h / 2 + 0.3, z);
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
-            scene.add(mesh);
-
-            // Simpan bounding box untuk deteksi tabrakan
-            buildings.push({
-                minX: x - w / 2,
-                maxX: x + w / 2,
-                minZ: z - d / 2,
-                maxZ: z + d / 2
+            repairCoords.forEach(rc => {
+                const mesh = new THREE.Mesh(repairGeo, repairMat);
+                mesh.rotation.x = -Math.PI / 2;
+                mesh.position.set(rc.x, 0.08, rc.z);
+                scene.add(mesh);
+                repairZones.push(mesh);
             });
         }
 
@@ -919,9 +953,15 @@
                 { type: 'sedan', color: 0x10b981, x: -4, z: -60, rot: Math.PI },
                 { type: 'sport', color: 0xa855f7, x: 120, z: 60, rot: Math.PI },
                 { type: 'sedan', color: 0xf8fafc, x: -120, z: -60, rot: 0 },
+                { type: 'sport', color: 0x06b6d4, x: 180, z: 120, rot: 0 },
+                { type: 'sedan', color: 0xf97316, x: -180, z: 180, rot: Math.PI / 2 },
+                { type: 'sport', color: 0xec4899, x: 240, z: -180, rot: Math.PI },
+                { type: 'sedan', color: 0x84cc16, x: -240, z: -240, rot: -Math.PI / 2 },
                 { type: 'police', color: 0x111827, x: 60, z: 60, rot: Math.PI / 2 },
                 { type: 'police', color: 0x111827, x: -60, z: -120, rot: 0 },
-                { type: 'police', color: 0x111827, x: 120, z: -120, rot: -Math.PI / 2 }
+                { type: 'police', color: 0x111827, x: 120, z: -120, rot: -Math.PI / 2 },
+                { type: 'police', color: 0x111827, x: -180, z: 60, rot: Math.PI },
+                { type: 'police', color: 0x111827, x: 240, z: 180, rot: -Math.PI / 2 }
             ];
 
             carConfigs.forEach(cfg => {
@@ -978,27 +1018,66 @@
         }
 
         function spawnPedestrians(count) {
-            const colors = [0xec4899, 0x8b5cf6, 0x14b8a6, 0xf97316, 0xeab308];
+            const shirtColors = [0xec4899, 0x8b5cf6, 0x14b8a6, 0xf97316, 0xeab308, 0x0ea5e9, 0xf43f5e];
+            const pantsColors = [0x1e293b, 0x334155, 0x1e3a8a, 0x3f3f46];
+            const skinTones = [0xfed7aa, 0xfdba74, 0xd97706, 0x92400e];
+            const hairColors = [0x09090b, 0x451a03, 0xfacc15, 0x78350f];
+
+            const legGeo = new THREE.BoxGeometry(0.24, 0.72, 0.28);
+            const armGeo = new THREE.BoxGeometry(0.19, 0.68, 0.22);
+
             for (let i = 0; i < count; i++) {
                 const ped = new THREE.Group();
-                const shirt = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.65, 0.9, 0.35),
-                    new THREE.MeshStandardMaterial({ color: colors[i % colors.length] })
-                );
-                shirt.position.y = 1.1;
-                shirt.castShadow = true;
-                ped.add(shirt);
+                const skinMat = new THREE.MeshStandardMaterial({ color: skinTones[i % skinTones.length] });
+                const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColors[i % shirtColors.length] });
+                const pantsMat = new THREE.MeshStandardMaterial({ color: pantsColors[i % pantsColors.length] });
 
-                const head = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.4, 0.4, 0.4),
-                    new THREE.MeshStandardMaterial({ color: 0xfed7aa })
-                );
-                head.position.y = 1.8;
+                // Badan / Jaket
+                const torso = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.82, 0.36), shirtMat);
+                torso.position.y = 1.15;
+                torso.castShadow = true;
+                ped.add(torso);
+
+                // Kepala
+                const head = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), skinMat);
+                head.position.y = 1.82;
+                head.castShadow = true;
                 ped.add(head);
 
-                const roadLine = (Math.floor(Math.random() * 7) - 3) * BLOCK_SIZE;
+                // Rambut / Topi
+                const hair = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.42, 0.14, 0.42),
+                    new THREE.MeshStandardMaterial({ color: hairColors[i % hairColors.length] })
+                );
+                hair.position.y = 2.02;
+                ped.add(hair);
+
+                // Kaki Kiri & Kanan (Bisa beranimasi jalan!)
+                const pLeftLeg = new THREE.Mesh(legGeo, pantsMat);
+                pLeftLeg.position.set(-0.16, 0.36, 0);
+                pLeftLeg.castShadow = true;
+                ped.add(pLeftLeg);
+
+                const pRightLeg = new THREE.Mesh(legGeo, pantsMat);
+                pRightLeg.position.set(0.16, 0.36, 0);
+                pRightLeg.castShadow = true;
+                ped.add(pRightLeg);
+
+                // Tangan Kiri & Kanan
+                const pLeftArm = new THREE.Mesh(armGeo, skinMat);
+                pLeftArm.position.set(-0.43, 1.15, 0);
+                pLeftArm.castShadow = true;
+                ped.add(pLeftArm);
+
+                const pRightArm = new THREE.Mesh(armGeo, skinMat);
+                pRightArm.position.set(0.43, 1.15, 0);
+                pRightArm.castShadow = true;
+                ped.add(pRightArm);
+
+                const gridSpan = Math.floor(CITY_SIZE / BLOCK_SIZE);
+                const roadLine = (Math.floor(Math.random() * (gridSpan + 1)) - gridSpan / 2) * BLOCK_SIZE;
                 const side = Math.random() > 0.5 ? 7.5 : -7.5;
-                const posAlong = (Math.random() - 0.5) * CITY_SIZE;
+                const posAlong = (Math.random() - 0.5) * (CITY_SIZE - 20);
 
                 if (Math.random() > 0.5) {
                     ped.position.set(roadLine + side, 0.3, posAlong);
@@ -1009,8 +1088,14 @@
                 scene.add(ped);
                 pedestrians.push({
                     mesh: ped,
+                    leftLeg: pLeftLeg,
+                    rightLeg: pRightLeg,
+                    leftArm: pLeftArm,
+                    rightArm: pRightArm,
                     dir: Math.random() * Math.PI * 2,
-                    speed: 2.2 + Math.random() * 1.2,
+                    baseSpeed: 2.3 + Math.random() * 1.1,
+                    panicTimer: 0,
+                    walkPhase: Math.random() * Math.PI * 2,
                     timer: Math.random() * 5
                 });
             }
@@ -1074,8 +1159,10 @@
                     case 'KeyS': case 'ArrowDown': keys.backward = true; break;
                     case 'KeyA': case 'ArrowLeft': keys.left = true; break;
                     case 'KeyD': case 'ArrowRight': keys.right = true; break;
+                    case 'ShiftLeft': case 'ShiftRight': keys.nitro = true; break;
                     case 'Space': keys.brake = true; handleJump(); break;
                     case 'KeyF': case 'Enter': toggleEnterExitVehicle(); break;
+                    case 'KeyH': triggerCarHorn(); break;
                     case 'KeyR': resetPlayerPosition(); break;
                     case 'KeyC': cycleCameraMode(); break;
                 }
@@ -1087,6 +1174,7 @@
                     case 'KeyS': case 'ArrowDown': keys.backward = false; break;
                     case 'KeyA': case 'ArrowLeft': keys.left = false; break;
                     case 'KeyD': case 'ArrowRight': keys.right = false; break;
+                    case 'ShiftLeft': case 'ShiftRight': keys.nitro = false; break;
                     case 'Space': keys.brake = false; break;
                 }
             });
@@ -1142,15 +1230,31 @@
             brakeBtn.addEventListener('mousedown', () => { keys.brake = true; handleJump(); });
             brakeBtn.addEventListener('mouseup', () => { keys.brake = false; });
 
+            const nitroBtn = document.getElementById('btn-nitro');
+            nitroBtn.addEventListener('touchstart', (e) => { e.preventDefault(); keys.nitro = true; });
+            nitroBtn.addEventListener('touchend', (e) => { e.preventDefault(); keys.nitro = false; });
+            nitroBtn.addEventListener('mousedown', () => { keys.nitro = true; });
+            nitroBtn.addEventListener('mouseup', () => { keys.nitro = false; });
+            nitroBtn.addEventListener('mouseleave', () => { keys.nitro = false; });
+
+            document.getElementById('btn-horn').addEventListener('click', triggerCarHorn);
             document.getElementById('btn-enter-car').addEventListener('click', toggleEnterExitVehicle);
             document.getElementById('btn-camera').addEventListener('click', cycleCameraMode);
             document.getElementById('btn-pause').addEventListener('click', togglePauseGame);
-            document.getElementById('btn-hud-music').addEventListener('click', async () => {
-                audioSettings.bgmEnabled = !audioSettings.bgmEnabled;
-                if (audioSettings.bgmEnabled) {
-                    await startBackgroundMusic();
-                } else {
-                    stopBackgroundMusic();
+            document.getElementById('btn-hud-music').addEventListener('click', cycleRadioStation);
+        }
+
+        function triggerCarHorn() {
+            if (!playerState.inVehicle) {
+                showToast('Naik mobil dulu untuk membunyikan klakson!');
+                return;
+            }
+            playSfx('horn');
+            const carPos = playerState.currentVehicle.mesh.position;
+            pedestrians.forEach(ped => {
+                if (carPos.distanceTo(ped.mesh.position) < 18) {
+                    ped.panicTimer = 3.5;
+                    ped.dir = Math.atan2(ped.mesh.position.x - carPos.x, ped.mesh.position.z - carPos.z);
                 }
             });
         }
@@ -1320,9 +1424,20 @@
                 }
 
                 if (car === playerState.currentVehicle && playerState.inVehicle) {
-                    // KONTROL MOBIL OLEH PEMAIN
+                    // KONTROL MOBIL OLEH PEMAIN + NITRO BOOST
+                    const usingNitro = keys.nitro && playerState.nitro > 2 && keys.forward;
+                    const activeMaxSpeed = usingNitro ? car.maxSpeed * 1.48 : car.maxSpeed;
+                    const activeAccel = usingNitro ? car.accel * 1.7 : car.accel;
+
+                    if (usingNitro) {
+                        playerState.nitro = Math.max(0, playerState.nitro - 32 * dt);
+                    } else {
+                        playerState.nitro = Math.min(100, playerState.nitro + 14 * dt);
+                    }
+                    document.getElementById('nitro-bar').style.width = `${playerState.nitro}%`;
+
                     if (keys.forward) {
-                        car.speed += car.accel * dt;
+                        car.speed += activeAccel * dt;
                     } else if (keys.backward) {
                         car.speed -= car.accel * 0.85 * dt;
                     } else {
@@ -1333,7 +1448,7 @@
                         car.speed *= Math.pow(0.02, dt);
                     }
 
-                    car.speed = Math.max(-car.maxSpeed * 0.45, Math.min(car.maxSpeed, car.speed));
+                    car.speed = Math.max(-car.maxSpeed * 0.45, Math.min(activeMaxSpeed, car.speed));
 
                     // Belok saat mobil bergerak
                     if (Math.abs(car.speed) > 0.5) {
@@ -1353,17 +1468,20 @@
                         car.mesh.position.x = nextX;
                         car.mesh.position.z = nextZ;
                     } else {
-                        // Tabrakan gedung
                         if (Math.abs(car.speed) > 8) {
                             car.hp = Math.max(0, car.hp - Math.abs(car.speed) * 0.45);
                         }
                         car.speed = -car.speed * 0.35;
                     }
 
-                    // Cek zona bengkel hijau (Repair)
-                    if (car.mesh.position.distanceTo(repairZoneMesh.position) < 4.2 && car.hp < 100) {
-                        car.hp = 100;
-                        showToast('🔧 Kondisi mobil telah diperbaiki 100%!');
+                    // Cek semua zona bengkel hijau (Repair)
+                    for (let r = 0; r < repairZones.length; r++) {
+                        if (car.mesh.position.distanceTo(repairZones[r].position) < 4.2 && car.hp < 100) {
+                            car.hp = 100;
+                            playerState.nitro = 100;
+                            showToast('🔧 Mobil diperbaiki 100% & Nitro terisi penuh!');
+                            break;
+                        }
                     }
 
                     // Jika mobil meledak/hancur
@@ -1454,6 +1572,21 @@
                 ? playerState.currentVehicle.mesh.position
                 : playerGroup.position;
 
+            // Cek kedekatan dengan mobil untuk menampilkan Auto-Prompt [F]
+            const promptEl = document.getElementById('proximity-prompt');
+            if (!playerState.inVehicle) {
+                let nearCar = false;
+                for (let i = 0; i < vehicles.length; i++) {
+                    if (playerGroup.position.distanceTo(vehicles[i].mesh.position) < 5.5) {
+                        nearCar = true;
+                        break;
+                    }
+                }
+                promptEl.style.opacity = nearCar ? '1' : '0';
+            } else {
+                promptEl.style.opacity = '0';
+            }
+
             // Rotasi & Pengambilan Uang ($)
             for (let i = moneyPickups.length - 1; i >= 0; i--) {
                 const item = moneyPickups[i];
@@ -1467,36 +1600,48 @@
                     moneyPickups.splice(i, 1);
                     showToast(`💵 +$${item.value} Uang Ditemukan!`);
 
-                    // Spawn ulang uang baru agar tidak pernah habis
                     spawnMoneyPickups(1);
                 }
             }
 
-            // Update Pejalan Kaki (NPC)
+            // Update Pejalan Kaki (NPC) dengan Animasi Kaki & Tangan
             pedestrians.forEach(ped => {
-                ped.timer -= dt;
-                if (ped.timer <= 0) {
-                    ped.timer = 2 + Math.random() * 4;
-                    ped.dir += (Math.random() - 0.5) * Math.PI;
+                if (ped.panicTimer > 0) {
+                    ped.panicTimer -= dt;
+                } else {
+                    ped.timer -= dt;
+                    if (ped.timer <= 0) {
+                        ped.timer = 2.5 + Math.random() * 4.5;
+                        ped.dir += (Math.random() - 0.5) * Math.PI;
+                    }
                 }
 
-                const nx = ped.mesh.position.x + Math.sin(ped.dir) * ped.speed * dt;
-                const nz = ped.mesh.position.z + Math.cos(ped.dir) * ped.speed * dt;
+                const currentSpeed = ped.panicTimer > 0 ? ped.baseSpeed * 2.3 : ped.baseSpeed;
+                const nx = ped.mesh.position.x + Math.sin(ped.dir) * currentSpeed * dt;
+                const nz = ped.mesh.position.z + Math.cos(ped.dir) * currentSpeed * dt;
 
                 if (!checkBuildingCollision(nx, nz, 0.7)) {
                     ped.mesh.position.x = nx;
                     ped.mesh.position.z = nz;
                     ped.mesh.rotation.y = ped.dir;
                 } else {
-                    ped.dir += Math.PI;
+                    ped.dir += Math.PI * 0.75;
                 }
+
+                // Animasi langkah NPC
+                ped.walkPhase += dt * currentSpeed * 3.8;
+                const swing = Math.sin(ped.walkPhase) * 0.55;
+                ped.leftLeg.rotation.x = swing;
+                ped.rightLeg.rotation.x = -swing;
+                ped.leftArm.rotation.x = -swing;
+                ped.rightArm.rotation.x = swing;
 
                 // Jika pemain menabrak pejalan kaki dengan mobil -> Wanted naik!
                 if (playerState.inVehicle && Math.abs(playerState.currentVehicle.speed) > 6) {
                     if (activePos.distanceTo(ped.mesh.position) < 2.4) {
                         addWantedLevel(1);
-                        ped.mesh.position.x += (Math.random() - 0.5) * 40;
-                        ped.mesh.position.z += (Math.random() - 0.5) * 40;
+                        ped.mesh.position.x += (Math.random() - 0.5) * 60;
+                        ped.mesh.position.z += (Math.random() - 0.5) * 60;
                         showToast('🚨 Polisi melihatmu! Wanted Level Naik!');
                     }
                 }
@@ -1520,13 +1665,17 @@
             document.getElementById('hp-text').textContent = `${Math.round(playerState.hp)}%`;
             document.getElementById('hp-bar').style.width = `${playerState.hp}%`;
 
-            // Update Label Zona Wilayah
+            // Update Label Zona Wilayah (6 Distrik Kota Mega)
             const zoneLabel = document.getElementById('zone-label');
-            if (Math.abs(activePos.x - 30) < 30 && Math.abs(activePos.z - 30) < 30) {
+            if (Math.abs(activePos.x - 30) < 35 && Math.abs(activePos.z - 30) < 35) {
                 zoneLabel.textContent = 'Central Park & Bengkel';
-            } else if (activePos.x > 60) {
+            } else if (activePos.z < -150) {
+                zoneLabel.textContent = 'North Neon Plaza';
+            } else if (activePos.z > 150) {
+                zoneLabel.textContent = 'South Industrial Port';
+            } else if (activePos.x > 120) {
                 zoneLabel.textContent = 'East Financial District';
-            } else if (activePos.x < -60) {
+            } else if (activePos.x < -120) {
                 zoneLabel.textContent = 'West Harbor Avenue';
             } else {
                 zoneLabel.textContent = 'Downtown Central';
@@ -1636,13 +1785,13 @@
                 if (Math.abs(bx) < 110 && Math.abs(bz) < 110) {
                     ctx.fillRect(bx, bz, bw, bh);
                 }
-            });
-
-            // Zona Bengkel Hijau
+            // Zona Bengkel Hijau di Minimap
             ctx.fillStyle = '#10b981';
-            ctx.beginPath();
-            ctx.arc((0 - activePos.x) * scale, (30 - activePos.z) * scale, 4, 0, Math.PI * 2);
-            ctx.fill();
+            repairZones.forEach(rz => {
+                ctx.beginPath();
+                ctx.arc((rz.position.x - activePos.x) * scale, (rz.position.z - activePos.z) * scale, 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
 
             // Titik Uang ($)
             ctx.fillStyle = '#4ade80';
@@ -1740,7 +1889,7 @@
         });
 
         // Tombol Preview Musik di Menu Utama
-        document.getElementById('btn-toggle-music-preview').addEventListener('click', async () => {
+        document.getElementById('btn-toggle-music-preview').addEventListener('click', cycleRadioStation);
             if (!audioSettings.isMusicPlaying) {
                 audioSettings.bgmEnabled = true;
                 await startBackgroundMusic();
