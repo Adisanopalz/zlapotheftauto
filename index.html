@@ -2445,14 +2445,6 @@
             showToast('Selamat datang di Grand Theft City! Jelajahi kota.');
         });
 
-        document.getElementById('btn-toggle-music-preview').addEventListener('click', async () => {
-            if (!audioSettings.isMusicPlaying) {
-                audioSettings.bgmEnabled = true;
-                await startBackgroundMusic();
-            } else {
-                audioSettings.bgmEnabled = false;
-                stopBackgroundMusic();
-            }
         document.getElementById('btn-toggle-music-preview').addEventListener('click', cycleRadioStation);
 
         document.getElementById('btn-open-settings').addEventListener('click', () => {
